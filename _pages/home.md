@@ -57,7 +57,7 @@ Our lab has a funded PhD fellowship opening (starting Fall 2027) for research in
 <strong>What strong applicants usually have:</strong> a solid foundation in linear algebra, optimization, signal processing, probability & statistics, and algorithms & data structures. Most projects use Python (including GPU and autodiff libraries like PyTorch, JAX, and CuPy), but familiarity with lower-level languages like CUDA or C++ is a bonus
 </div>
 
-<div class="jumbotron" data-pagefind-ignore>
+<div class="jumbotron">
 <h2>News</h2>
   {% for article in site.data.news limit:10%}
   <p>

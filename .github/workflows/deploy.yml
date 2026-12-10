@@ -46,11 +46,8 @@ jobs:
         env:
           JEKYLL_ENV: production
 
-      - name: Build search index
-        run: npx -y pagefind@1.5.0 --site _site
-
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
