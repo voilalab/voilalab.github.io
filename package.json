@@ -1,18 +1,16 @@
 {
   "dependencies": {
     "@popperjs/core": "^2.11.8",
-    "bootstrap": "^5.3.3",
-    "jquery": "^3.7.1"
+    "bootstrap": "^5.3.3"
   },
   "devDependencies": {
     "cheerio": "^1.0.0",
-    "pagefind": "^1.1.0",
     "postcss": "^8.4.47",
     "yaml": "^2.6.1"
   },
   "scripts": {
     "projects:import": "node scripts/import-projects.mjs",
     "projects:check": "node scripts/check-project-updates.mjs",
-    "build": "npm run projects:import && bundle exec jekyll build && npx pagefind --site _site"
+    "build": "npm run projects:import && bundle exec jekyll build"
   }
 }

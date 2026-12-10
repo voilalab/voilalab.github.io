@@ -1,7 +1,7 @@
 ---
 title: "Research"
 layout: gridlay
-sitemap: false
+sitemap: true
 permalink: /research/
 ---
 
@@ -15,7 +15,7 @@ Our lab's research applies techniques from machine learning, signal processing, 
 <div class="research-card">
 {% if theme.thumb %}<img src="{{ site.url }}{{ site.baseurl }}{{ theme.thumb }}" class="research-thumb" alt="{{ theme.alt | default: theme.title }}" loading="lazy">{% endif %}
 <div class="research-body">
-<h4 class="research-title" id="theme-{{ theme.title | slugify }}" data-pagefind-weight="4">{{ theme.title }}</h4>
+<h4 class="research-title" id="theme-{{ theme.title | slugify }}">{{ theme.title }}</h4>
 {% if theme.summary %}<p class="research-desc">{{ theme.summary }}</p>{% endif %}
 {% if theme.bullets %}
 <ul class="research-bullets">

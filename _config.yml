@@ -67,7 +67,6 @@ kramdown:
 
 plugins: 
   - jekyll-scholar
-  - jekyll-seo-tag
 
 scholar:
 
@@ -98,7 +97,7 @@ scholar:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - update_boostrap.sh
+  - update_bootstrap.sh
   - tags
   - Rakefile
   - LICENSE

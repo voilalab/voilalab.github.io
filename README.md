@@ -33,7 +33,7 @@ Live-reload works on most files; **`_config.yml` changes require restarting the 
 
 ## Deploying
 
-Push to `main`. GitHub Actions (`.github/workflows/deploy.yml`) builds Jekyll, runs Pagefind to generate the search index, and publishes to GitHub Pages. Watch the **Actions** tab for green; live in roughly two minutes.
+Push to `main`. GitHub Actions (`.github/workflows/deploy.yml`) builds Jekyll and publishes to GitHub Pages. Watch the **Actions** tab for green; live in roughly two minutes.
 
 There is no manual deploy step and no staging environment.
 
@@ -87,11 +87,6 @@ bundle exec jekyll serve
 
 - **`bundle install` failing on native gems** (typically `nokogiri` or `sass-embedded`): run `bundle pristine` to rebuild compiled extensions.
 - **Bibliography entries silently disappearing**: jekyll-scholar dedupes by citation key — every entry in `ref.bib` needs a unique key.
-- **Pagefind search box returns nothing locally**: pagefind only runs in CI. To test locally, build then index manually:
-  ```bash
-  bundle exec jekyll build
-  npx -y pagefind@1.5.0 --site _site
-  ```
 - **Images not appearing on Pages but fine locally**: Jekyll on GitHub is case-sensitive; double-check filenames.
 
 ## Repository layout
