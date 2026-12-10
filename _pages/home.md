@@ -5,7 +5,7 @@ sitemap: false
 permalink: /
 ---
 
-<div id="homeid" class="col-sm-8 col-10">
+<div id="homeid" class="col-12 col-sm-8">
 ## Welcome!
 
 We're the **VOILA Lab at Georgia Tech**.
