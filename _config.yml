@@ -97,7 +97,7 @@ scholar:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - update_boostrap.sh
+  - update_bootstrap.sh
   - tags
   - Rakefile
   - LICENSE
