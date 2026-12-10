@@ -1,7 +1,7 @@
 ---
 title: "Home"
 layout: default
-sitemap: false
+sitemap: true
 permalink: /
 ---
 
