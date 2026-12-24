@@ -7,10 +7,9 @@ baseurl: ""
 url: "https://voilalab.github.io"
 exturl: "https://voilalab.github.io"
 
-# Google analytics ID: Remove or use your own!
-# google_analytics: UA-167467135-1
-# google_analytics_4: G-BKG8WP924R
-# google_tag_manager: GTM-5KBZDTG
+# Google Tag Manager container (Google Analytics is set up inside it). Only loaded
+# in production builds; remove this line to turn analytics off.
+google_tag_manager: GTM-T57C95F7
 
 # Footer info
 about: >
