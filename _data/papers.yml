@@ -34,10 +34,10 @@ kocabas2027bestofk:
   code: https://github.com/voilalab/PC-DAPS
   project: https://mervekocabas.github.io/PCDAPS/
   equal: 2
-  featured: true
   themes: [generative-priors]
   short: Prior-Consistent DAPS
   summary: Keeps diffusion samplers on prior-supported modes for ambiguous nonlinear problems like phase retrieval, without best-of-k selection.
+  featured: true
 
 kheirandish2027supportguided:
   code: https://github.com/voilalab/sord
@@ -53,8 +53,8 @@ nguyen2026bounding:
   short: Compression Error Bounds
   summary: Bounds on the global and local error of compressing signals with grid and neural parameterizations.
 
-gauen2026boundary:
-  code: None
+# gauen2026boundary:
+#   code:
   # themes:
   # short:
   # summary:
@@ -88,8 +88,8 @@ li2026sparse:
   short: Sparse Light Field Sampling
   summary: Sparse light-field capture improves casual 3D and 4D reconstruction.
 
-hong2026polymerge:
-  code: None
+# hong2026polymerge:
+#   code:
   # themes:
   # short:
   # summary:
@@ -104,16 +104,16 @@ kheirandish2026klip:
 fridovich-keil2026gradient:
   code: None
   themes: [medical-imaging]
-  featured: true
   short: Provable Tomographic Reconstruction
   summary: Gradient descent provably solves nonlinear tomographic reconstruction, despite nonconvexity.
+  featured: true
 
 burns2026when:
   code: https://github.com/voilalab/diagnosing-posterior-sampling
   themes: [generative-priors]
-  featured: true
   short: When Do Posterior Samplers Fail?
   summary: A finite-sample lens on how likelihood approximations in diffusion posterior samplers lead to wrong posteriors.
+  featured: true
 
 lou2026accurate:
   code: https://github.com/voilalab/exact
@@ -163,9 +163,9 @@ sanda2025padismria:
 
 sivgin2025geometric:
   code: https://github.com/sivginirmak/Geometric-Algebra-Planes
+  equal: 2
   themes: [3d-reconstruction]
   short: GA-Planes
-  equal: 2
   summary: A family of implicit neural volumes whose training can be posed as a convex problem.
 
 # ── 2024 ─────────────────────────────────────────────────
@@ -185,12 +185,12 @@ mai2023neural:
   summary: Recovers materials, geometry and illumination by treating each volume sample as a microfacet surface.
 
 fridovich-keil2023kplanes:
-  equal: 2
   code: https://github.com/sarafridov/K-Planes
+  equal: 2
   themes: [3d-reconstruction]
-  featured: true
   short: K-Planes
   summary: Factorizes dynamic scenes into planes over space, time and appearance for fast, interpretable 4D radiance fields.
+  featured: true
 
 ghosh2023volumetric:
   code: https://github.com/sarafridov/volumetric-propeller
@@ -202,25 +202,25 @@ ghosh2023volumetric:
 
 patel2022dabquant:
   code: https://github.com/sarafridov/DAB-quant
+  equal: 2
   themes: [medical-imaging]
   short: DAB-Quant
-  equal: 2
   summary: An open-source system for quantifying immunohistochemical staining in digital pathology slides.
 
 fridovich-keil2022plenoxels:
-  equal: 2
   code: https://github.com/sxyu/svox2
+  equal: 2
   themes: [3d-reconstruction]
-  featured: true
   short: Plenoxels
   summary: Radiance fields on a sparse voxel grid train two orders of magnitude faster than NeRF, with no neural network.
+  featured: true
 
 fridovich-keil2022spectral:
   code: https://github.com/google-research/google-research/tree/master/spectral_bias
   themes: [foundational-ml]
-  featured: true
   short: Spectral Bias in Practice
   summary: Measures how the frequency content of learned functions shapes generalization in real networks.
+  featured: true
 
 vasudevan2022when:
   code: https://github.com/google-research/imagenet-mistakes
@@ -231,23 +231,30 @@ vasudevan2022when:
 fridovich-keil2022models:
   code: https://github.com/sarafridov/RobustNets
   themes: [ood]
-  featured: true
   short: Models out of Line
   summary: A Fourier-domain view of why some models are more robust to distribution shift than others.
+  featured: true
 
 fridovich-keil2022approximately:
   code: https://github.com/modestyachts/AELS
+  # themes:
+  # short:
+  # summary:
 
 # ── 2020 ─────────────────────────────────────────────────
 
 shankar2020neural:
   code: https://github.com/modestyachts/neural_kernels_code
   themes: [foundational-ml]
+  # short:
+  # summary:
 
 tancik2020fourier:
   code: https://github.com/tancik/fourier-feature-networks
-  themes: [foundational-ml]
   equal: 3
+  themes: [foundational-ml]
+  # short:
+  # summary:
 
 # ── 2019 ─────────────────────────────────────────────────
 
@@ -268,3 +275,6 @@ fridovich-keil2019choosing:
 
 fridovich-keil2018contact:
   code: https://github.com/sarafridov/FingertipVideo
+  # themes:
+  # short:
+  # summary:
