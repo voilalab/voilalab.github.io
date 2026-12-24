@@ -8,7 +8,6 @@ gem "sassc", ">2.0.1"
 gem "kramdown-parser-gfm"
 gem 'jekyll-scholar'
 gem 'rake'
-gem 'html-proofer'
 gem 'jekyll-sitemap'
 gem "webrick", "~> 1.7"
 gem "csv"

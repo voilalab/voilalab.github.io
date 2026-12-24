@@ -1,8 +1,4 @@
 {
-  "dependencies": {
-    "@popperjs/core": "^2.11.8",
-    "bootstrap": "^5.3.3"
-  },
   "devDependencies": {
     "cheerio": "^1.0.0",
     "postcss": "^8.4.47",
