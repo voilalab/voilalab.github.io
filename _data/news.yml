@@ -1,3 +1,12 @@
+- date: December 17th, 2026
+  headline: "Our papers <a href='https://openreview.net/forum?id=m9rZUsqldV' target='_blank' rel='noopener noreferrer'>PC-DAPS</a> and <a href='https://openreview.net/forum?id=fMRyuhfN4p' target='_blank' rel='noopener noreferrer'>SORD</a> were accepted to ICLR! Congrats Al, Ben, Kent, and Merve!"
+
+- date: November 30th, 2026
+  headline: "New preprint on boundary adaptation for sparse segmentation refinement <a href='https://arxiv.org/abs/2612.00311' target='_blank' rel='noopener noreferrer'>is available on arXiv</a>"
+
+- date: November 26th, 2026
+  headline: "Sara will be giving a talk at the 2026-2027 Toronto Vision Seminar on <a href='https://www.fields.utoronto.ca/talks/Exposing-failure-modes-diffusion-posterior-samplers-and-mitigating-some-them' target='_blank' rel='noopener noreferrer'>exposing failure modes of diffusion posterior samplers, and mitigating some of them</a>."
+
 - date: October 27th, 2026
   headline: "Sara will be giving two talks at Asilomar 2026 on <a href='https://cmsworkshops.com/Asilomar2026/view_paper.php?PaperNum=1093' target='_blank' rel='noopener noreferrer'>accurate, provable, and fast nonlinear tomographic reconstruction</a> and on <a href='https://cmsworkshops.com/Asilomar2026/view_paper.php?PaperNum=1095' target='_blank' rel='noopener noreferrer'>rate-distortion for compressive signal parameterizations</a>."
 
