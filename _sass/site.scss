@@ -1,8 +1,6 @@
 // ─── Design tokens ──────────────────────────────────────────────────────────
 
 :root {
-  --gray:           #777777;
-  --gray-dark:      #444444;
   --secondary:      #777777;
   --gold:           #c0995e;
   --gold-light:     #d4b07c;
@@ -18,8 +16,6 @@
 $gtgold:     #c0995e !default;
 $darkgray:   #1c1e1f !default;   // kept dark on purpose: used as text color on gold elements
 $pagebg:     #f7f7f7 !default;
-$mediumgray: #f0f0f0 !default;
-$textgray:   #666666 !default;
 
 $myprimary:  #9e7a3e !default;
 $mysuccess:  #4a7453 !default;
@@ -35,6 +31,7 @@ $myinfo:     #555555 !default;
 }
 
 body {
+  margin: 0;
   background-color: $pagebg;
   color: var(--text-primary);
   font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -45,6 +42,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+}
+
+
 // ─── Typography ──────────────────────────────────────────────────────────────
 
 h1, h2, h3, h4, h5, h6 {
@@ -53,7 +59,11 @@ h1, h2, h3, h4, h5, h6 {
   color: #000;
   letter-spacing: -0.01em;
   line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
 }
+
+h1 { font-size: 2rem; }
 
 h2 {
   font-size: 1.45rem;
@@ -63,18 +73,16 @@ h2 {
   display: inline-block;
 }
 
-// Full-width context: don't constrain to inline
-.jumbotron h2, #gridid h2, #publications h2 {
+.jumbotron h2 {
   display: block;
-  border-bottom-width: 2px;
-  border-bottom-style: solid;
-  border-image: linear-gradient(to right, var(--gold), transparent 70%) 1;
 }
 
 h3 { font-size: 1.2rem; }
+h4 { font-size: 1.1rem; }
 h5 { font-size: 1.0rem; font-weight: 600; }
+h6 { font-size: 0.9rem; font-weight: 600; }
 
-// Section label style for h5 used in footer/sidebars
+// Section label style for h5 used in footer
 section h5, .panel-footer h5 {
   font-family: "IBM Plex Sans", sans-serif;
   font-size: 0.75rem;
@@ -86,22 +94,24 @@ section h5, .panel-footer h5 {
 }
 
 p {
+  margin-top: 0;
   margin-bottom: 0.9rem;
 }
 
-code, kbd, pre, samp {
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  font-size: 0.88em;
+ul, ol {
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
-// Inline code
-p code, li code {
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.1em 0.4em;
-  color: var(--gold-light);
+pre {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.88em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  width: 100%;
+  overflow-x: auto;
 }
+
 
 // ─── Links ───────────────────────────────────────────────────────────────────
 
@@ -117,32 +127,80 @@ a:hover {
   text-underline-offset: 2px;
 }
 
+
 // ─── Images ──────────────────────────────────────────────────────────────────
 
 img {
   border-radius: 6px;
   max-width: 100%;
   height: auto;
+  vertical-align: middle;
 }
 
-.img-thumbnail {
-  background-color: $pagebg;
-  border-color: var(--border);
-}
 
-// ─── Layout ──────────────────────────────────────────────────────────────────
+// ─── Layout & grid ───────────────────────────────────────────────────────────
 
 .container-fluid {
+  width: 100%;
   max-width: 1000px;
+  margin-inline: auto;
+  padding-inline: 12px;
 }
 
 .container-footer {
-  margin-right: auto;
-  margin-left: auto;
+  margin-inline: auto;
   max-width: 1000px;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-inline: 24px;
 }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -12px;
+
+  > * {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 12px;
+  }
+}
+
+.col-12 { flex: 0 0 auto; width: 100%; }
+.col-2  { flex: 0 0 auto; width: 16.666667%; }
+
+// Must come before the .d-md-block media query, which overrides it.
+.d-none { display: none !important; }
+
+@media (min-width: 576px) {
+  .col-sm-2  { flex: 0 0 auto; width: 16.666667%; }
+  .col-sm-3  { flex: 0 0 auto; width: 25%; }
+  .col-sm-4  { flex: 0 0 auto; width: 33.333333%; }
+  .col-sm-8  { flex: 0 0 auto; width: 66.666667%; }
+  .col-sm-9  { flex: 0 0 auto; width: 75%; }
+  .col-sm-12 { flex: 0 0 auto; width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .col-md-10 { flex: 0 0 auto; width: 83.333333%; }
+  .d-md-block { display: block !important; }
+}
+
+.px-0   { padding-left: 0 !important; padding-right: 0 !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 
 // ─── Research chips ───────────────────────────────────────────────────────────
 
@@ -172,6 +230,7 @@ img {
   }
 }
 
+
 // ─── Scroll-to-top button ────────────────────────────────────────────────────
 
 .scroll-top-btn {
@@ -195,7 +254,7 @@ img {
               color var(--transition), border-color var(--transition),
               background-color var(--transition);
   z-index: 999;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 
   &.visible {
     opacity: 1;
@@ -212,13 +271,8 @@ img {
   i { font-size: 0.85rem; }
 }
 
-// ─── Pub year headers (jekyll-scholar renders h2.bibliography) ───────────────
 
-// Hide year groups that contain no actual pub entries (CSS :has() fallback)
-h2.bibliography:has(+ ol.bibliography:not(:has(.pub-entry))),
-h2.bibliography:has(+ ol.bibliography:not(:has(.pub-entry))) + ol.bibliography {
-  display: none !important;
-}
+// ─── Pub year headers (jekyll-scholar renders h2.bibliography) ───────────────
 
 h2.bibliography {
   font-family: "IBM Plex Sans", sans-serif;
@@ -233,7 +287,6 @@ h2.bibliography {
   margin: 28px 0 12px;
   padding-bottom: 0;
   border: none !important;
-  border-image: none !important;
 
   &::after {
     content: '';
@@ -247,26 +300,52 @@ ol.bibliography {
   list-style: none;
   padding: 0;
   margin: 0;
+
+  li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
 }
+
 
 // ─── Navbar ──────────────────────────────────────────────────────────────────
 
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
 .navbar {
   margin-bottom: 28px;
-  background-color: var(--surface) !important;
+  background-color: var(--surface);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
+  padding: 0.55rem 0;
+
+  > .container-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .navbar-brand {
-  padding-top: 0;
-  padding-bottom: 0;
+  display: inline-block;
+  padding: 0;
   margin-right: 1.25rem;
   font-size: 1.1rem;
-  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
   transition: opacity var(--transition);
+
+  &:hover, &:focus {
+    color: #000;
+    text-decoration: none;
+  }
 }
 
 .navbar-logo {
@@ -277,65 +356,91 @@ ol.bibliography {
   transform: translateY(4px);
 }
 
-.navbar-dark .navbar-brand {
-  color: var(--text-primary);
-  font-weight: 600;
+.navbar-toggler {
+  padding: 0.25rem 0.65rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
 }
 
-.navbar-dark .navbar-brand:hover,
-.navbar-dark .navbar-brand:focus {
-  color: #000;
-  font-weight: 600;
-  opacity: 1;
-}
-
-// Mobile hamburger: markup still applies `.navbar-dark`, but the navbar is now
-// light, so the default white toggler icon/border are invisible.
-.navbar-dark .navbar-toggler {
-  border-color: var(--border);
-}
-.navbar-dark .navbar-toggler-icon {
+.navbar-toggler-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%280, 0, 0, 0.6%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
 }
 
-.navbar-dark .navbar-nav .nav-link {
+.navbar-collapse {
+  display: none;
+  flex-basis: 100%;
+  flex-grow: 1;
+
+  &.show {
+    display: block;
+  }
+}
+
+.navbar-nav {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  display: block;
   color: var(--gold);
   font-size: 1.05rem;
   font-weight: 500;
-  padding-left: 0.85rem;
-  padding-right: 0.85rem;
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
   transition: color var(--transition);
   position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.85rem;
+    right: 0.85rem;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+    border-radius: 1px;
+  }
+
+  &:hover, &:focus, &.nav-active {
+    color: var(--gold-light);
+    text-decoration: none;
+
+    &::after { transform: scaleX(1); }
+  }
 }
 
-.navbar-dark .navbar-nav .nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0.85rem;
-  right: 0.85rem;
-  height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: transform 0.2s ease;
-  border-radius: 1px;
+@media (min-width: 768px) {
+  .navbar-toggler {
+    display: none;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+    align-items: center;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+  }
 }
 
-.navbar-dark .navbar-nav .nav-link:hover,
-.navbar-dark .navbar-nav .nav-link:focus {
-  color: var(--gold-light);
-}
-
-.navbar-dark .navbar-nav .nav-link.nav-active {
-  color: var(--gold-light);
-
-  &::after { transform: scaleX(1); }
-}
-
-.navbar-dark .navbar-nav .nav-link:hover::after,
-.navbar-dark .navbar-nav .nav-link:focus::after {
-  transform: scaleX(1);
-}
 
 // ─── Jumbotron / Cards ───────────────────────────────────────────────────────
 
@@ -380,19 +485,25 @@ ol.bibliography {
   }
 }
 
-// Inline blockquote-style box (div with border-left)
-div[style*="border-left: 4px solid #c0995e"] {
-  border-radius: 6px;
-  border-color: var(--gold) !important;
+.jumbotron.papers-card {
+  padding: 10px 3%;
+  margin-top: 10px;
+  margin-bottom: 30px;
 }
+
 
 // ─── Buttons ─────────────────────────────────────────────────────────────────
 
 .btn {
-  margin-top:    3px;
-  margin-bottom: 3px;
-  margin-left:   0;
-  margin-right:  4px;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  user-select: none;
+  border: 1px solid transparent;
+  line-height: 1.5;
+  cursor: pointer;
+  margin: 3px 4px 3px 0;
   padding: 4px 12px;
   min-height: 26px;
   font-size: 0.88rem;
@@ -402,6 +513,10 @@ div[style*="border-left: 4px solid #c0995e"] {
   letter-spacing: 0.01em;
   transition: background-color var(--transition), border-color var(--transition),
               box-shadow var(--transition), opacity var(--transition);
+
+  &:hover, &:focus {
+    text-decoration: none;
+  }
 }
 
 @mixin btn-variant($color) {
@@ -409,16 +524,14 @@ div[style*="border-left: 4px solid #c0995e"] {
   background: $color;
   border-color: $color;
 
-  &:hover, &:focus, &.focus {
+  &:hover, &:focus {
     color: #fff;
     background: darken($color, 6%);
     border-color: darken($color, 6%);
     box-shadow: 0 0 0 0.15rem rgba($color, 0.28);
   }
 
-  &:not(:disabled):not(.disabled):active,
-  &:not(:disabled):not(.disabled).active,
-  .show > &.dropdown-toggle {
+  &:active {
     color: #fff;
     background-color: darken($color, 8%);
     border-color: darken($color, 8%);
@@ -444,6 +557,7 @@ div[style*="border-left: 4px solid #c0995e"] {
   opacity: 0.6;
 }
 
+
 // ─── Footer ──────────────────────────────────────────────────────────────────
 
 #footer {
@@ -453,22 +567,30 @@ div[style*="border-left: 4px solid #c0995e"] {
   padding-bottom: 28px;
   color: var(--text-muted);
   font-size: 0.88rem;
-}
 
-#footer a {
-  color: var(--text-muted);
-  transition: color var(--transition);
-}
+  a {
+    color: var(--text-muted);
+    transition: color var(--transition);
 
-#footer a:hover {
-  color: var(--gold);
-  text-decoration: none;
+    &:hover {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  }
 }
-
 
 .panel-footer {
   padding-top: 8px;
 }
+
+.footer-copyright {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.80rem;
+  color: #888;
+  line-height: 1.6;
+}
+
 
 // ─── Accessibility ───────────────────────────────────────────────────────────
 
@@ -484,11 +606,12 @@ div[style*="border-left: 4px solid #c0995e"] {
   font-weight: 600;
   border-radius: 0 0 6px 0;
   transition: top 0.2s ease;
+
+  &:focus {
+    top: 0;
+  }
 }
 
-.skip-to-content:focus {
-  top: 0;
-}
 
 // ─── News items ──────────────────────────────────────────────────────────────
 
@@ -500,6 +623,35 @@ div[style*="border-left: 4px solid #c0995e"] {
   font-weight: 500;
   letter-spacing: 0.04em;
 }
+
+.news-year {
+  color: var(--gold);
+  margin-top: 22px;
+  margin-bottom: 15px;
+}
+
+.news-item {
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .news-item-date {
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  p:last-child {
+    margin: 0;
+  }
+}
+
 
 // ─── Research card grid ──────────────────────────────────────────────────────
 
@@ -571,16 +723,6 @@ div[style*="border-left: 4px solid #c0995e"] {
   padding-top: 10px;
 }
 
-.research-papers-label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
 .research-papers {
   list-style: none;
   padding: 0;
@@ -608,7 +750,7 @@ div[style*="border-left: 4px solid #c0995e"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin: 2px 0 2px;
+  margin: 2px 0;
 }
 
 .research-paper-venue {
@@ -650,16 +792,6 @@ div[style*="border-left: 4px solid #c0995e"] {
   a { margin-left: 6px; }
 }
 
-@media (max-width: 767px) {
-  .research-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .research-body {
-    padding: 18px 18px 14px;
-  }
-}
 
 // ─── Lists ───────────────────────────────────────────────────────────────────
 
@@ -672,6 +804,7 @@ div[style*="border-left: 4px solid #c0995e"] {
   margin-bottom: 0.3rem;
   line-height: 1.6;
 }
+
 
 // ─── Tables ──────────────────────────────────────────────────────────────────
 
@@ -704,9 +837,9 @@ tr:last-child td {
   border-bottom: none;
 }
 
+
 // ─── Social / profile icon links ─────────────────────────────────────────────
 
-// Applies to the 2x square icon links on team page and PI sidebar
 a .fa-2x, a .ai-2x {
   color: var(--secondary);
   transition: color var(--transition);
@@ -716,46 +849,42 @@ a:hover .fa-2x, a:hover .ai-2x {
   color: var(--gold);
 }
 
-// ─── PI info block ───────────────────────────────────────────────────────────
+
+// ─── PI info & team member cards ─────────────────────────────────────────────
 
 .pi-info {
   font-size: 0.92rem;
   line-height: 1.7;
   color: var(--text-primary);
 
-  i, em {
+  i {
     font-style: normal;
     font-weight: 600;
     color: #000;
   }
 
-  b, strong {
+  b {
     color: var(--gold);
     font-weight: 600;
   }
 }
 
-// ─── Team member cards ───────────────────────────────────────────────────────
-
-.member-role {
+.member-role, .member-notes {
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--gold);
   letter-spacing: 0.02em;
-  margin-bottom: 6px;
-  margin-top: 2px;
+  margin: 2px 0 6px;
 }
 
-.member-notes {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--gold);
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
-  margin-top: 2px;
-}
 
 // ─── Publication entries ──────────────────────────────────────────────────────
+
+.pub-badge-col {
+  margin: 4px 0 0;
+  padding: 0;
+  text-align: center;
+}
 
 .pub-entry {
   padding-bottom: 14px;
@@ -768,11 +897,24 @@ a:hover .fa-2x, a:hover .ai-2x {
     margin-bottom: 0;
   }
 
+  .csl-block, .csl-indent {
+    margin: 0;
+    padding: 0;
+    text-indent: 0;
+  }
+
+  .csl-block:first-child {
+    font-weight: 600;
+  }
+
+  .equal-contrib {
+    cursor: help;
+  }
+
   // Short venue label, swapped in for the full name on mobile (see Mobile below)
   .venue-short { display: none; }
 }
 
-// Type badge pills on papers page
 .pub-type-badge {
   font-size: 0.65rem;
   font-weight: 600;
@@ -786,7 +928,6 @@ a:hover .fa-2x, a:hover .ai-2x {
   display: inline-block;
 }
 
-// Action buttons on papers (PDF, DOI, BIB, ABSTRACT)
 .bib-btn {
   font-size: 0.75rem !important;
   padding: 2px 8px !important;
@@ -795,7 +936,6 @@ a:hover .fa-2x, a:hover .ai-2x {
   letter-spacing: 0.03em;
 }
 
-// BIB/ABSTRACT expand panels
 .bib-panel {
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
@@ -806,29 +946,11 @@ a:hover .fa-2x, a:hover .ai-2x {
 
   pre {
     margin: 0;
-    white-space: pre-wrap;
-    word-wrap: break-word;
     font-size: 0.8rem;
     color: var(--text-primary);
   }
 }
 
-// ─── Footer copyright ─────────────────────────────────────────────────────────
-
-.footer-copyright {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 0.80rem;
-  color: #888;
-  line-height: 1.6;
-}
-
-// ─── Font display ────────────────────────────────────────────────────────────
-
-@font-face {
-  font-family: 'FontAwesome';
-  font-display: swap;
-}
 
 // ─── Mobile ──────────────────────────────────────────────────────────────────
 
@@ -838,18 +960,14 @@ a:hover .fa-2x, a:hover .ai-2x {
     padding-bottom: 4px;
   }
 
-  .navbar-dark .navbar-nav .nav-link {
+  .nav-link {
     padding: 10px 12px;
-    font-size: 1.05rem;
-  }
 
-  .navbar-dark .navbar-nav .nav-link::after {
-    display: none;
+    &::after { display: none; }
   }
 
   .container-fluid {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
 
   .jumbotron {
@@ -858,24 +976,29 @@ a:hover .fa-2x, a:hover .ai-2x {
     margin-bottom: 14px;
   }
 
+  .research-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .research-body {
+    padding: 18px 18px 14px;
+  }
+
   .pub-entry {
     font-size: 0.9rem;
     line-height: 1.45;
-  }
 
-  .pub-entry .venue-full { display: none; }
-  .pub-entry .venue-short { display: inline; }
-
-  iframe {
-    max-width: 100%;
-    height: auto;
+    .venue-full { display: none; }
+    .venue-short { display: inline; }
   }
 }
+
 
 // ─── Print ───────────────────────────────────────────────────────────────────
 
 @media print {
-  .navbar, .skip-to-content, footer, #footer {
+  .navbar, .skip-to-content, #footer {
     display: none !important;
   }
 

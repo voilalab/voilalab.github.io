@@ -84,20 +84,14 @@ scholar:
 
   query: "@*"
 
-  bibliography_list_attributes:
-    reversed: "reversed"
-
 exclude:
   - Gemfile
   - Gemfile.lock
-  - update_bootstrap.sh
-  - tags
   - LICENSE
   - .DS_Store
   - node_modules
   - package.json
   - package-lock.json
-  - docs
   - scripts
   - PROJECT_PAGES.md
   - README.md

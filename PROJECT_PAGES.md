@@ -39,9 +39,9 @@ content:
   whole window. Classes on your `<body>` (e.g. `theme-violet`) are moved onto
   it. `body { background: … }` colours your content area, and `html`
   scroll settings have no effect.
-- **The site's own styles reach your content.** Bootstrap 5's base styles for
-  headings, paragraphs, buttons and tables apply unless you override them, and
-  so does Bootstrap's `.container` and `.lead`. Check your page in a preview.
+- **The site's own styles reach your content.** The site's base styles for
+  headings, paragraphs, links, buttons and tables apply unless you override
+  them. Check your page in a preview.
 - **Use the site's colour tokens** instead of redefining them: `--gold`,
   `--gold-light`, `--gold-dim`, `--surface`, `--surface-raised`, `--border`,
   `--text-primary`, `--text-muted`.

@@ -18,7 +18,6 @@ Our lab's research applies techniques from machine learning, signal processing, 
 <h4 class="research-title" id="theme-{{ theme.title | slugify }}">{{ theme.title }}</h4>
 {% if theme.shown.size > 0 %}
 <div class="research-footer" markdown="0">
-<!--<span class="research-papers-label">Selected work</span>-->
 <ul class="research-papers">
 {% for p in theme.shown %}
 <li class="research-paper">
