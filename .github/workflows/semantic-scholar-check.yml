@@ -1,0 +1,33 @@
+name: Check Semantic Scholar for missing papers
+
+# Daily: compare Sara Fridovich-Keil's Semantic Scholar profile against
+# assets/ref.bib (and _data/scholar_ignore.yml). Keeps one open issue listing
+# any unmatched papers, and closes it once everything is accounted for.
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check Semantic Scholar against ref.bib
+        run: |
+          npm install --no-audit --no-fund
+          npm run papers:scholar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
