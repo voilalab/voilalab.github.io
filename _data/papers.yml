@@ -88,10 +88,11 @@ li2026sparse:
   short: Sparse Light Field Sampling
   summary: Sparse light-field capture improves casual 3D and 4D reconstruction.
 
-# hong2026polymerge:
-#   code:
+hong2026polymerge:
+  code: https://github.com/trustworthyrobotics/PolyMerge
+  project: https://athlon76.github.io/PolyMerge-website/
   # themes:
-  # short:
+  short: PolyMerge
   # summary:
 
 kheirandish2026klip:
