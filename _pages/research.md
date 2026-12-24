@@ -16,14 +16,6 @@ Our lab's research applies techniques from machine learning, signal processing, 
 {% if theme.thumb %}<img src="{{ site.url }}{{ site.baseurl }}{{ theme.thumb }}" class="research-thumb" alt="{{ theme.alt | default: theme.title }}" loading="lazy">{% endif %}
 <div class="research-body">
 <h4 class="research-title" id="theme-{{ theme.title | slugify }}">{{ theme.title }}</h4>
-{% if theme.summary %}<p class="research-desc">{{ theme.summary }}</p>{% endif %}
-{% if theme.bullets %}
-<ul class="research-bullets">
-{% for b in theme.bullets %}
-<li>{{ b }}</li>
-{% endfor %}
-</ul>
-{% endif %}
 {% if theme.shown.size > 0 %}
 <div class="research-footer" markdown="0">
 <!--<span class="research-papers-label">Selected work</span>-->

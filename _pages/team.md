@@ -8,7 +8,7 @@ permalink: /team/
 ## Team
 
 <center>	
-<img src="{{site.url}}{{site.baseurl}}/images/teampic/team-summer-2026.jpeg" width="100%" style='border-radius: 8px;' alt="Group photo of VOILA Lab members"/>
+<img src="{{site.url}}{{site.baseurl}}/images/teampic/team-summer-2026.jpeg" width="5313" height="2463" style="width: 100%; height: auto; border-radius: 8px;" alt="Group photo of VOILA Lab members"/>
 <b>L to R</b>: Al, Kent, Ben, Sungwon, Sara, Quang, Namhoon, Jihoon, Merve.
 </center>
 

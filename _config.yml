@@ -1,16 +1,14 @@
 # Site settings
 title: VOILA Lab @ GT
-yourname: Sara Fridovich-Keil
 email: sfk@gatech.edu
 description: VOILA Research Group at Georgia Tech Machine Learning
 baseurl: ""
 url: "https://voilalab.github.io"
 exturl: "https://voilalab.github.io"
 
-# Google analytics ID: Remove or use your own!
-# google_analytics: UA-167467135-1
-# google_analytics_4: G-BKG8WP924R
-# google_tag_manager: GTM-5KBZDTG
+# Google Tag Manager container (Google Analytics is set up inside it). Only loaded
+# in production builds; remove this line to turn analytics off.
+google_tag_manager: GTM-T57C95F7
 
 # Footer info
 about: >
@@ -35,7 +33,6 @@ nav_pages:
   - name: prospective
 
 include:
-  - .htaccess
   - _pages
 
 # Project pages generated into _projects/<repo>/ by scripts/import-projects.mjs,
@@ -73,7 +70,7 @@ scholar:
   last_name: Fridovich-Keil
   first_name: Sara
 
-  style: shb
+  style: citation-style
   locale: en
 
   source: assets/
@@ -85,10 +82,6 @@ scholar:
   replace_strings: true
   join_strings: true
 
-  details_dir: bibliography
-  details_layout: bibtex.html
-  details_link: Details
-
   query: "@*"
 
   bibliography_list_attributes:
@@ -99,13 +92,12 @@ exclude:
   - Gemfile.lock
   - update_bootstrap.sh
   - tags
-  - Rakefile
   - LICENSE
   - .DS_Store
-  - jekcheck.sh
   - node_modules
   - package.json
   - package-lock.json
   - docs
   - scripts
   - PROJECT_PAGES.md
+  - README.md

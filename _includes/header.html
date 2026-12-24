@@ -1,7 +1,9 @@
+{% if jekyll.environment == 'production' and site.google_tag_manager %}
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KBZDTG"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.google_tag_manager }}"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+{% endif %}
 
 <nav class="navbar sticky-top navbar-expand-md navbar-dark bg-dark justify-content-center">
     <div class="container-fluid">

@@ -144,45 +144,6 @@ img {
   padding-right: 24px;
 }
 
-// ─── Stats strip ─────────────────────────────────────────────────────────────
-
-.stats-strip {
-  display: flex;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 20px 0 18px;
-  background: var(--surface);
-}
-
-.stat-item {
-  flex: 1;
-  text-align: center;
-  padding: 14px 10px;
-  border-right: 1px solid var(--border);
-
-  &:last-child { border-right: none; }
-}
-
-.stat-number {
-  display: block;
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-  margin-bottom: 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 // ─── Research chips ───────────────────────────────────────────────────────────
 
 .research-chips {
@@ -425,22 +386,6 @@ div[style*="border-left: 4px solid #c0995e"] {
   border-color: var(--gold) !important;
 }
 
-// ─── Collapse / Well ─────────────────────────────────────────────────────────
-
-.well-collapse {
-  padding: 16px 20px 8px;
-  border-radius: 8px;
-  min-height: 1px;
-  margin-top: 15px;
-  color: var(--text-primary);
-  background-color: var(--surface-raised);
-  border: 1px solid var(--border);
-
-  blockquote {
-    border-color: var(--border);
-  }
-}
-
 // ─── Buttons ─────────────────────────────────────────────────────────────────
 
 .btn {
@@ -499,40 +444,6 @@ div[style*="border-left: 4px solid #c0995e"] {
   opacity: 0.6;
 }
 
-// ─── Embed containers ────────────────────────────────────────────────────────
-
-.embed-container-home {
-  position: relative;
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-image: url($baseurl + "/images/thumbs/3dtrain.jpeg");
-}
-
-.embed-container {
-  position: relative;
-  padding: 0;
-  margin: 0;
-  width: 175px;
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.embed-container-spleen {
-  height: 155px;
-  background-image: url($baseurl + "/images/thumbs/spleen.jpg");
-}
-
-.embed-container-leuk {
-  height: 112px;
-  background-image: url($baseurl + "/images/thumbs/spleen.jpg");
-}
-
 // ─── Footer ──────────────────────────────────────────────────────────────────
 
 #footer {
@@ -588,63 +499,6 @@ div[style*="border-left: 4px solid #c0995e"] {
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-}
-
-// ─── Gordon Bell / highlight callout ─────────────────────────────────────────
-
-.highlight-callout {
-  background: linear-gradient(135deg, rgba(192, 153, 94, 0.12), rgba(192, 153, 94, 0.04));
-  border: 1px solid rgba(192, 153, 94, 0.35);
-  border-left: 3px solid var(--gold);
-  border-radius: 0 8px 8px 0;
-  padding: 14px 18px;
-  margin: 18px 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-primary);
-}
-
-.highlight-label {
-  display: inline-block;
-  background: var(--gold);
-  color: $darkgray;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 3px;
-  margin-bottom: 8px;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
-// ─── Callout box ─────────────────────────────────────────────────────────────
-
-.callout-box {
-  background-color: var(--surface-raised);
-  border-left: 3px solid var(--gold);
-  border-radius: 0 6px 6px 0;
-  padding: 16px 20px;
-  margin: 20px 0;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  line-height: 1.65;
-}
-
-// ─── Badge row (GitHub shields) ──────────────────────────────────────────────
-
-.badge-row {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 12px;
-}
-
-.badge-row img {
-  border-radius: 3px;
 }
 
 // ─── Research card grid ──────────────────────────────────────────────────────
@@ -709,25 +563,6 @@ div[style*="border-left: 4px solid #c0995e"] {
   margin-top: 0;
   margin-bottom: 8px;
   line-height: 1.3;
-}
-
-.research-desc {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 10px;
-}
-
-.research-bullets {
-  padding-left: 1.2rem;
-  margin-bottom: 12px;
-
-  li {
-    font-size: 0.88rem;
-    color: var(--text-primary);
-    line-height: 1.55;
-    margin-bottom: 4px;
-  }
 }
 
 .research-footer {
@@ -828,12 +663,12 @@ div[style*="border-left: 4px solid #c0995e"] {
 
 // ─── Lists ───────────────────────────────────────────────────────────────────
 
-.jumbotron ul, .callout-box ul, .highlight-callout ul {
+.jumbotron ul {
   padding-left: 1.4rem;
   margin-bottom: 0.5rem;
 }
 
-.jumbotron ul li, .callout-box ul li, .highlight-callout ul li {
+.jumbotron ul li {
   margin-bottom: 0.3rem;
   line-height: 1.6;
 }

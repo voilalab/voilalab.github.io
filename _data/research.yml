@@ -13,52 +13,28 @@ themes:
     title: "3D reconstruction and representation"
     thumb: "/images/research/volumetric-render.svg"
     alt: "Volumetric grid"
-    # summary: "TODO: single sentence summary"
-    # bullets:
-    #   - "A"
-    #   - "B"
 
   - slug: medical-imaging
     title: Medical imaging
     thumb: "/images/research/medical-imaging.svg"
     alt: "Brain scan and Radon transform"
-    # summary: "TODO: single sentence summary"
-    # bullets:
-    #   - "A"
-    #   - "B"
 
   - slug: foundational-ml
     title: Machine learning foundations
     thumb: "/images/research/foundational-ml.svg"
     alt: "Gradient ascent and MLP"
-    # summary: "TODO: single sentence summary"
-    # bullets:
-    #   - "A"
-    #   - "B"
 
   - slug: generative-priors
     title: Generative priors for inverse problems
     thumb: "/images/research/generative-priors.svg"
     alt: "Diffusion model run on a brain"
-    # summary:
-    # bullets:
-    #   - "A"
-    #   - "B"
 
   - slug: ood
     title: Identifying and tackling distribution shift
     thumb: "/images/research/distribution-shift.svg"
     alt: "Classifier mislabeling under distribution shift"
-    # summary:
-    # bullets:
-    #   - "A"
-    #   - "B"
 
   # - slug: 
   #   title:
   #   thumb:
   #   alt:
-  #   summary:
-  #   bullets:
-  #     - "A"
-  #     - "B"
