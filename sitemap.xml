@@ -6,7 +6,7 @@ layout: null
   {% for page in site.pages %}
     {% if page.sitemap == true %}
       <url>
-        <loc>{{ site.exturl }}{{ page.url }}</loc>
+        <loc>{{ site.url }}{{ site.baseurl }}{{ page.url }}</loc>
        </url>
     {% endif %}
   {% endfor %} 
