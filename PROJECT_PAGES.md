@@ -55,7 +55,7 @@ Your scripts run on the lab website alongside the site's own scripts. Nothing
 enforces these guidelines, but please follow them:
 
 - Only query and change elements inside your page content. Don't touch the site
-  header, footer or search. Prefer `data-` attributes for hooks.
+  header or footer. Prefer `data-` attributes for hooks.
 - Avoid top-level globals: wrap code in an IIFE or load it with
   `type="module"`.
 - Prefix any `localStorage` keys or cookies with your project name.

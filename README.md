@@ -19,7 +19,7 @@ Pick the issue template that matches what you want to change — each opens a pr
 Prerequisites:
 - **Ruby 3.2.4** (pinned in `.ruby-version`; install via `rbenv`, `asdf`, or `chruby`)
 - **Bundler** (`gem install bundler`)
-- **Node 20+** — only needed if you want to test the search index locally; not required for content edits
+- **Node 20+** — only needed to preview project pages or run the paper checks; not required for content edits
 
 ```bash
 git clone git@github.com:voilalab/voilalab.github.io.git
