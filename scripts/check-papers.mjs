@@ -2,7 +2,7 @@
 // Validates paper metadata across assets/ref.bib and _data/papers.yml.
 //
 // For every rendered entry in assets/ref.bib (article, inproceedings, report,
-// misc; excluding `keywords = {nonheavy}`), checks that it has:
+// misc, phdthesis; excluding `keywords = {nonheavy}`), checks that it has:
 //   1. A non-empty `abstract` in assets/ref.bib
 //   2. A paper link (`doi` or valid `http(s)` `url`) in assets/ref.bib
 //   3. A `code` entry in _data/papers.yml: either a valid `http(s)` URL or `None`
@@ -27,7 +27,7 @@ const papersArg = args.indexOf("--papers");
 const BIB_PATH = bibArg >= 0 ? path.resolve(args[bibArg + 1]) : path.join(ROOT, "assets", "ref.bib");
 const PAPERS_PATH = papersArg >= 0 ? path.resolve(args[papersArg + 1]) : path.join(ROOT, "_data", "papers.yml");
 
-const RENDERED_TYPES = new Set(["article", "inproceedings", "report", "misc"]);
+const RENDERED_TYPES = new Set(["article", "inproceedings", "report", "misc", "phdthesis"]);
 
 function isHttpUrl(value) {
   if (typeof value !== "string") return false;

@@ -22,7 +22,7 @@ ol li{
 }
 </style>
 
-{% assign _allowed = "article inproceedings report misc" %}
+{% assign _allowed = "article inproceedings report misc phdthesis" %}
 {% if _allowed contains entry.type and entry.keywords != "nonheavy" %}
 {% assign extra = site.data.papers[entry.key] %}
 <div class="pub-entry"{% if extra.themes %} data-themes="{{ extra.themes | join: ' ' }}"{% endif %}>
@@ -40,6 +40,8 @@ ol li{
 <center><button class="btn btn-success pub-type-badge Disabled">CONFERENCE</button></center>
 {% elsif entry.type == "report" %}
 <center><button class="btn btn-danger pub-type-badge Disabled">REPORT</button></center>
+{% elsif entry.type == "phdthesis" %}
+<center><button class="btn btn-danger pub-type-badge Disabled">DISSERTATION</button></center>
 {% endif %}
 
 </div>
@@ -47,9 +49,15 @@ ol li{
 <div class="col-12 col-md-10">
 <div>
 {% assign ref = reference %}
-{% comment %} Preprints have no venue line from the CSL; add one with the arXiv ID. {% endcomment %}
+{% comment %} Preprints and dissertations have no venue line from the CSL; add one. {% endcomment %}
+{% assign venue_line = "" %}
 {% if entry.archiveprefix and entry.eprint %}
-{% capture venue %}<div class="csl-indent">{{ entry.archiveprefix }}:{{ entry.eprint }}</div></span>{% endcapture %}
+{% capture venue_line %}{{ entry.archiveprefix }}:{{ entry.eprint }}{% endcapture %}
+{% elsif entry.type == "phdthesis" %}
+{% assign venue_line = "PhD dissertation" %}
+{% endif %}
+{% if venue_line != "" %}
+{% capture venue %}<div class="csl-indent">{{ venue_line }}</div></span>{% endcapture %}
 {% assign ref = ref | replace_first: '</span>', venue %}
 {% endif %}
 {% comment %} Mobile shows a short venue label ("NeurIPS") in place of the full name; see _plugins/venue.rb. {% endcomment %}

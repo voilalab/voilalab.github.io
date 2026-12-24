@@ -90,6 +90,17 @@
   abstract = {We introduce k-planes, a white-box model for radiance fields in arbitrary dimensions. Our model uses d-choose-2 planes to represent a d-dimensional scene, providing a seamless way to go from static (d= 3) to dynamic (d= 4) scenes. This planar factorization makes adding dimension-specific priors easy, eg temporal smoothness and multi-resolution spatial structure, and induces a natural decomposition of static and dynamic components of a scene. We use a linear feature decoder with a learned color basis that yields similar performance as a nonlinear black-box MLP decoder. Across a range of synthetic and real, static and dynamic, fixed and varying appearance scenes, k-planes yields competitive and often state-of-the-art reconstruction fidelity with low memory usage, achieving 1000x compression over a full 4D grid, and fast optimization with a pure PyTorch implementation. For video results and code, please see sarafridov. github. io/K-Planes.}
 }
 
+@phdthesis{fridovich-keil2023photorealistic,
+  title = {Photorealistic Reconstruction from First Principles},
+  author = {{Fridovich-Keil}, Sara},
+  year = 2023,
+  month = may,
+  number = {UCB/EECS-2023-63},
+  url = {https://www2.eecs.berkeley.edu/Pubs/TechRpts/2023/EECS-2023-63.pdf},
+  abstract = {In computational imaging, inverse problems describe the general process of turning measurements into images using algorithms: images from sound waves in sonar, spin orientations in magnetic resonance imaging, or X-ray absorption in computed tomography. Today, the two dominant algorithmic approaches for solving inverse problems are compressed sensing and deep learning. Compressed sensing leverages convex optimization and comes with strong theoretical guarantees of correct reconstruction, but requires linear measurements and substantial processor memory, both of which limit its applicability to many imaging modalities. In contrast, deep learning methods leverage nonconvex optimization and neural networks, allowing them to use nonlinear measurements and limited memory. However, they can be unreliable, and are difficult to inspect, analyze, and predict when they will produce correct reconstructions. In this dissertation, we focus on an inverse problem central to computer vision and graphics: given calibrated photographs of a scene, recover the optical density and view-dependent color of every point in the scene. For this problem, we take steps to bridge the best aspects of compressed sensing and deep learning: (i) combining an explicit, non-neural scene representation with optimization through a nonlinear forward model, (ii) reducing memory requirements through a compressed representation that retains aspects of interpretability, and extends to dynamic scenes, and (iii) presenting a preliminary convergence analysis that suggests faithful reconstruction under our modeling.},
+  school = {EECS Department, University of California, Berkeley}
+}
+
 @article{fridovich-keil2026gradient,
   title = {Gradient Descent Provably Solves Nonlinear Tomographic Reconstruction},
   author = {{Fridovich-Keil}, Sara and Valdivia, Fabrizio and Wetzstein, Gordon and Recht, Benjamin and Soltanolkotabi, Mahdi},

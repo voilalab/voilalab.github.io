@@ -9,7 +9,7 @@
 #   badge: explicit override for the left-column pill label (e.g. "PREPRINT").
 #          Normally unnecessary: arXiv entries get a PREPRINT badge automatically from
 #          their archiveprefix field, and article/inproceedings/report get JOURNAL/
-#          CONFERENCE/REPORT from their bib type.
+#          CONFERENCE/REPORT/DISSERTATION from their bib type.
 #
 # Research page:
 #   themes:   research.yml theme slugs this paper belongs to. Tagged papers count
@@ -54,7 +54,7 @@ nguyen2026bounding:
   summary: Bounds on the global and local error of compressing signals with grid and neural parameterizations.
 
 # gauen2026boundary:
-#   code:
+  # code:
   # themes:
   # short:
   # summary:
@@ -88,10 +88,11 @@ li2026sparse:
   short: Sparse Light Field Sampling
   summary: Sparse light-field capture improves casual 3D and 4D reconstruction.
 
-# hong2026polymerge:
-#   code:
+hong2026polymerge:
+  code: https://github.com/trustworthyrobotics/PolyMerge
+  project: https://athlon76.github.io/PolyMerge-website/
   # themes:
-  # short:
+  short: PolyMerge
   # summary:
 
 kheirandish2026klip:
@@ -191,6 +192,12 @@ fridovich-keil2023kplanes:
   short: K-Planes
   summary: Factorizes dynamic scenes into planes over space, time and appearance for fast, interpretable 4D radiance fields.
   featured: true
+
+fridovich-keil2023photorealistic:
+  code: None
+  # themes:
+  # short:
+  # summary:
 
 ghosh2023volumetric:
   code: https://github.com/sarafridov/volumetric-propeller

@@ -1,8 +1,8 @@
-name: Check Semantic Scholar for missing papers
+name: Check Semantic Scholar and OpenAlex for missing papers
 
-# Daily: compare Sara Fridovich-Keil's Semantic Scholar profile against
-# assets/ref.bib (and _data/scholar_ignore.yml). Keeps one open issue listing
-# any unmatched papers, and closes it once everything is accounted for.
+# Daily: compare Sara Fridovich-Keil's Semantic Scholar and OpenAlex profiles
+# against assets/ref.bib (and _data/scholar_ignore.yml). Keeps one open issue
+# listing any unmatched papers, and closes it once everything is accounted for.
 on:
   schedule:
     - cron: '0 14 * * *'
@@ -24,10 +24,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Check Semantic Scholar against ref.bib
+      - name: Check profiles against ref.bib
         run: |
           npm install --no-audit --no-fund
           npm run papers:scholar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}

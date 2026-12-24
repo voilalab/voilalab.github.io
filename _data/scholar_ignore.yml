@@ -1,13 +1,23 @@
-# Semantic Scholar papers intentionally excluded from assets/ref.bib
-# (e.g., PhD dissertation, invited abstracts, unmerged duplicates, or non-lab works).
+# Semantic Scholar and OpenAlex papers intentionally excluded from assets/ref.bib
+# (e.g., other people's dissertations, invited abstracts, unmerged duplicates, or non-lab works).
 #
 # Used by scripts/check-semantic-scholar.mjs (run daily by
 # .github/workflows/semantic-scholar-check.yml).
 #
-# Entries can be a bare paperId string or a mapping with `paperId`, optional
-# `title`, and `reason`:
+# Entries can be a bare Semantic Scholar paperId string or a mapping with any of
+# `title`, `doi`, `paperId` (Semantic Scholar) and `openAlexId` (OpenAlex),
+# plus an optional `reason`. A paper is skipped if any one of them matches, so
+# prefer including `title`, which works for both sources:
 #
-# - paperId: 54ccaddd7863f046e7172ca2825afa7bffac80b5
-#   title: "Photorealistic Reconstruction from First Principles"
-#   reason: PhD dissertation
-[]
+# - paperId: 0123456789abcdef0123456789abcdef01234567
+#   title: "Example Title"
+#   reason: Invited talk
+
+- paperId: fd3aea08997cb3427f67c4341ee3ae9d401719cd
+  title: "Neural Kernels and ImageNet Multi-Label Accuracy"
+  reason: Alex Fang's dissertation; Sara is acknowledged, not an author
+- paperId: b165fc5fd8bc811ecd9d8a1aba65e56db65d4c0c
+  openAlexId: W7118698707
+  doi: 10.1364/cosi.2025.cm1a.5
+  title: "Volume Representations for Inverse Problems"
+  reason: Appears to be a talk on GA-Planes, not a paper
