@@ -61,7 +61,7 @@ Our lab has a funded PhD fellowship opening (starting Fall 2027) for research in
 <h2>News</h2>
   {% for article in site.data.news limit:10%}
   <p>
-    <span class="news-date">{{ article.display_date | default: article.date }}</span>
+    <span class="news-date">{{ article.date }}</span>
     <br/>
     {{ article.headline }}
   </p>
