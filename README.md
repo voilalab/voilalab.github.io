@@ -97,13 +97,13 @@ _data/               structured content (people, news, research, alumni, ...)
 _includes/           partials used by layouts
 _layouts/            page templates
 _pages/              top-level pages (home, team, research, papers, ...)
-_plugins/            Ruby plugins (news_date_processor.rb)
+_plugins/            Ruby plugins (research_papers.rb, venue.rb)
 _projects/           generated project pages (gitignored; see PROJECT_PAGES.md)
-scripts/             Project page importer and update checker
-_sass/site.scss   stylesheet
-assets/              ref.bib, main.scss, vendored JS, downloadable PDFs
+scripts/             project page importer, update checker, and paper checks
+_sass/site.scss      stylesheet
+assets/              ref.bib, main.scss, downloadable PDFs
 images/              teampic/, research/, logopic/
-.github/workflows/   GitHub Actions (deploy.yml)
+.github/workflows/   GitHub Actions (deploy, paper checks, update checks)
 citation-style.csl   citation style
 ```
 
