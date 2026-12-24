@@ -5,7 +5,7 @@ sitemap: true
 permalink: /
 ---
 
-<div id="homeid" class="col-12 col-sm-8">
+<div class="col-12 col-sm-8">
 ## Welcome!
 
 We're the **VOILA Lab at Georgia Tech**.
@@ -22,7 +22,7 @@ Please see our <a href="{{ site.url }}{{ site.baseurl }}/research">research area
 </div>
 
 </div>
-<div id="newsid" class="col-sm-4 col-12" >
+<div class="col-sm-4 col-12">
 <div>
 {% for member in site.data.pi %}
 <div class="jumbotron">

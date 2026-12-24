@@ -1,6 +1,6 @@
 ---
 title: "Team"
-layout: gridlay
+layout: page
 sitemap: true
 permalink: /team/
 ---

@@ -1,6 +1,6 @@
 ---
 title: "News"
-layout: textlay
+layout: page
 sitemap: true
 permalink: /allnews.html
 ---

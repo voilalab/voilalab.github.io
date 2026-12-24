@@ -1,6 +1,6 @@
 ---
 title: "Research"
-layout: gridlay
+layout: page
 sitemap: true
 permalink: /research/
 ---
