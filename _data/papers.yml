@@ -53,8 +53,8 @@ nguyen2026bounding:
   short: Compression Error Bounds
   summary: Bounds on the global and local error of compressing signals with grid and neural parameterizations.
 
-# gauen2026boundary:
-  # code:
+gauen2026boundary:
+  code: https://github.com/gauenk/badapt
   # themes:
   # short:
   # summary:
