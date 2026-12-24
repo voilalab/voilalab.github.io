@@ -1,11 +1,13 @@
-# Semantic Scholar papers intentionally excluded from assets/ref.bib
+# Semantic Scholar and OpenAlex papers intentionally excluded from assets/ref.bib
 # (e.g., PhD dissertation, invited abstracts, unmerged duplicates, or non-lab works).
 #
 # Used by scripts/check-semantic-scholar.mjs (run daily by
 # .github/workflows/semantic-scholar-check.yml).
 #
-# Entries can be a bare paperId string or a mapping with `paperId`, optional
-# `title`, and `reason`:
+# Entries can be a bare Semantic Scholar paperId string or a mapping with any of
+# `title`, `doi`, `paperId` (Semantic Scholar) and `openAlexId` (OpenAlex),
+# plus an optional `reason`. A paper is skipped if any one of them matches, so
+# prefer including `title`, which works for both sources:
 #
 # - paperId: 54ccaddd7863f046e7172ca2825afa7bffac80b5
 #   title: "Photorealistic Reconstruction from First Principles"
