@@ -1,0 +1,38 @@
+name: Check paper metadata
+
+on:
+  pull_request:
+    paths:
+      - 'assets/ref.bib'
+      - '_data/papers.yml'
+      - 'scripts/check-papers.mjs'
+      - 'scripts/lib/bibtex.mjs'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/ref.bib'
+      - '_data/papers.yml'
+      - 'scripts/check-papers.mjs'
+      - 'scripts/lib/bibtex.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate paper metadata
+        run: npm run papers:check

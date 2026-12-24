@@ -1,0 +1,23 @@
+#!/bin/sh
+# Pre-commit hook: validate paper metadata whenever assets/ref.bib or
+# _data/papers.yml is part of the commit.
+#
+# Installed via `npm run hooks:install` (into `.git/hooks/pre-commit-user`
+# when GitButler manages `.git/hooks/pre-commit`, or `.git/hooks/pre-commit`
+# otherwise).
+
+set -e
+
+# Ensure Homebrew / local node is on PATH when invoked from GUI git clients.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+
+# Only run when paper metadata files are staged for commit.
+if git diff --cached --name-only --diff-filter=ACMR | grep -Eq '^(assets/ref\.bib|_data/papers\.yml)$'; then
+    if ! command -v node >/dev/null 2>&1; then
+        echo "pre-commit: 'node' not found on PATH; cannot run scripts/check-papers.mjs" >&2
+        exit 1
+    fi
+    node "$REPO_ROOT/scripts/check-papers.mjs"
+fi

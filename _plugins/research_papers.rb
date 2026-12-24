@@ -30,6 +30,7 @@ module Jekyll
           next
         end
         meta['key'] = key
+        meta['code'] = nil if meta['code'].to_s.strip.casecmp('none').zero?
         meta['title'] ||= clean(entry[:title])
         meta['year'] ||= entry[:year].to_s.to_i
         meta['month'] ||= month_number(entry[:month])

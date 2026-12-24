@@ -85,8 +85,10 @@ ol li{
 <a href="{{ entry.url }}" target="_blank"><button class="btn btn-info bib-btn">PAPER</button></a>
 {% endif %}
 
-{% if extra.code %}
-<a href="{{ extra.code }}" target="_blank"><button class="btn btn-info bib-btn">CODE</button></a>
+{% assign _code = extra.code | default: "" | strip %}
+{% assign _code_lower = _code | downcase %}
+{% if _code != "" and _code_lower != "none" %}
+<a href="{{ _code }}" target="_blank"><button class="btn btn-info bib-btn">CODE</button></a>
 {% endif %}
 
 <button type="button" class="btn btn-info bib-btn bib-toggle" style="opacity:0.7;" data-bib-target="a{{entry.key}}">BIB</button>

@@ -11,6 +11,9 @@
   "scripts": {
     "projects:import": "node scripts/import-projects.mjs",
     "projects:check": "node scripts/check-project-updates.mjs",
+    "papers:check": "node scripts/check-papers.mjs",
+    "papers:scholar": "node scripts/check-semantic-scholar.mjs",
+    "hooks:install": "bash scripts/install-hooks.sh",
     "build": "npm run projects:import && bundle exec jekyll build"
   }
 }
