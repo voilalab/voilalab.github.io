@@ -56,11 +56,6 @@ body:
     attributes:
       label: Google Scholar URL
 
-  - type: input
-    id: researchgate
-    attributes:
-      label: ResearchGate URL
-
   - type: textarea
     id: headshot
     attributes:

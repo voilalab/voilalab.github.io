@@ -1,6 +1,6 @@
 ---
 title: "Prospective"
-layout: textlay
+layout: page
 sitemap: true
 permalink: /prospective
 ---

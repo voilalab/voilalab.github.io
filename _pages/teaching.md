@@ -1,6 +1,6 @@
 ---
 title: "Teaching"
-layout: gridlay
+layout: page
 sitemap: true
 permalink: /teaching/
 ---

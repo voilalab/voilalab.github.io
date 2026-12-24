@@ -12,14 +12,14 @@ layout: null
     <lastBuildDate>{{ site.time | date: "%a, %d %b %Y %H:%M:%S %z" }}</lastBuildDate>
     <generator>Jekyll</generator>
     {% for article in site.data.news limit:20 %}
+    {% assign article_id = article.date | date: "%Y-%m-%d" | append: "-" | append: article.headline | strip_html | truncatewords: 6, "" | slugify %}
     <item>
       <title>{{ article.date | xml_escape }}</title>
       <description>{{ article.headline | xml_escape }}</description>
       <pubDate>{{ article.date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>
-      <link>{{ site.url }}{{ site.baseurl }}/allnews.html</link>
-      <guid isPermaLink="false">{{ site.url }}{{ site.baseurl }}/allnews.html#{{ forloop.index }}</guid>
+      <link>{{ site.url }}{{ site.baseurl }}/allnews.html#news-{{ article_id }}</link>
+      <guid isPermaLink="false">{{ site.url }}{{ site.baseurl }}/allnews.html#news-{{ article_id }}</guid>
     </item>
     {% endfor %}
   </channel>
 </rss>
-

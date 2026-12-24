@@ -10,8 +10,8 @@
 - name: Namhoon Kim
   photo: namhoon
   info: PhD student
-  email: namhoon@gatech.edu  
-  linkedin: https://www.linkedin.com/in/etoilekim  
+  email: namhoon@gatech.edu
+  linkedin: https://www.linkedin.com/in/etoilekim
   github: https://github.com/etoilekim
   website: https://etoilekim.github.io/
   scholar: https://scholar.google.com/citations?user=OXpGAvAAAAAJ&hl=en
@@ -39,9 +39,9 @@
 - name: Alireza Kheirandish
   photo: al
   info: PhD student
-  notes: 
+  notes:
   email: akheirandish3@gatech.edu
-  # linkedin: 
+  # linkedin:
   github: https://github.com/KheirAli
   website: https://kheirali.github.io/
   scholar: https://scholar.google.com/citations?user=-9IKjn8AAAAJ&hl=en
@@ -63,7 +63,7 @@
   # linkedin:
   github: https://github.com/julianakhleh
   website: https://julianakhleh.github.io/
-  scholar: https://scholar.google.com/citations?user=nTPvqN8AAAAJ&hl=en 
+  scholar: https://scholar.google.com/citations?user=nTPvqN8AAAAJ&hl=en
 
 - name: Sungwon Jeong
   photo: sungwon
@@ -74,7 +74,7 @@
   # scholar:
   # website:
 
-- name: Merve Kocabas
+- name: Merve Kocabaş
   photo: buzz
   info: Visiting MS student
   notes: Advised by Andreas Geiger (Tübingen)

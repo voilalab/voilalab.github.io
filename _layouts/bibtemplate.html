@@ -1,47 +1,20 @@
 ---
 ---
 
-<style>
-pre{
-    white-space: pre-wrap;
-    white-space: -moz-pre-wrap;
-    white-space: -pre-wrap;
-    white-space: -o-pre-wrap;
-    word-wrap: break-word;
-    width:100%; overflow-x:auto;
-}
-.pub-entry .csl-block, .pub-entry .csl-indent{ margin:0; padding:0; text-indent:0; }
-.pub-entry .csl-block:first-child{ font-weight:600; }
-.pub-entry .equal-contrib{ cursor:help; }
-ol li{
-  padding: 0;
-  list-style: none!important;
-  list-style-type: none;
-  padding-left: 0!important;
-  margin: 0!important;
-}
-</style>
-
-{% assign _allowed = "article inproceedings report misc phdthesis" %}
-{% if _allowed contains entry.type and entry.keywords != "nonheavy" %}
 {% assign extra = site.data.papers[entry.key] %}
 <div class="pub-entry"{% if extra.themes %} data-themes="{{ extra.themes | join: ' ' }}"{% endif %}>
 <h3 class="visually-hidden" id="pub-{{ entry.key }}">{{ entry.title | default: entry.key }}</h3>
 <div class="row">
-<div class="col-sm-2 col-2 d-none d-md-block" style="margin:0; padding:0; margin-top:4px;">
+<div class="col-2 d-none d-md-block pub-badge-col">
 
-{% if extra.badge %}
-<center><button class="btn btn-warning pub-type-badge Disabled">{{ extra.badge }}</button></center>
-{% elsif entry.archiveprefix %}
-<center><button class="btn btn-warning pub-type-badge Disabled">PREPRINT</button></center>
+{% if entry.archiveprefix %}
+<span class="btn btn-warning pub-type-badge Disabled">PREPRINT</span>
 {% elsif entry.type == "article" %}
-<center><button class="btn btn-primary pub-type-badge Disabled">JOURNAL</button></center>
+<span class="btn btn-primary pub-type-badge Disabled">JOURNAL</span>
 {% elsif entry.type == "inproceedings" %}
-<center><button class="btn btn-success pub-type-badge Disabled">CONFERENCE</button></center>
-{% elsif entry.type == "report" %}
-<center><button class="btn btn-danger pub-type-badge Disabled">REPORT</button></center>
+<span class="btn btn-success pub-type-badge Disabled">CONFERENCE</span>
 {% elsif entry.type == "phdthesis" %}
-<center><button class="btn btn-danger pub-type-badge Disabled">DISSERTATION</button></center>
+<span class="btn btn-danger pub-type-badge Disabled">DISSERTATION</span>
 {% endif %}
 
 </div>
@@ -84,19 +57,19 @@ ol li{
 
 <div style="margin-top:4px;">
 {% if extra.project %}
-<a href="{{ extra.project }}" target="_blank"><button class="btn btn-info bib-btn">PROJECT</button></a>
+<a href="{{ extra.project }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">PROJECT</a>
 {% endif %}
 
 {% if entry.doi %}
-<a href="{{ entry.doi | prepend: 'https://doi.org/' }}" target="_blank"><button class="btn btn-info bib-btn">PAPER</button></a>
+<a href="{{ entry.doi | prepend: 'https://doi.org/' }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">PAPER</a>
 {% elsif entry.url %}
-<a href="{{ entry.url }}" target="_blank"><button class="btn btn-info bib-btn">PAPER</button></a>
+<a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">PAPER</a>
 {% endif %}
 
 {% assign _code = extra.code | default: "" | strip %}
 {% assign _code_lower = _code | downcase %}
 {% if _code != "" and _code_lower != "none" %}
-<a href="{{ _code }}" target="_blank"><button class="btn btn-info bib-btn">CODE</button></a>
+<a href="{{ _code }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">CODE</a>
 {% endif %}
 
 <button type="button" class="btn btn-info bib-btn bib-toggle" style="opacity:0.7;" data-bib-target="a{{entry.key}}">BIB</button>
@@ -106,21 +79,16 @@ ol li{
 {% endif %}
 </div>
 
-{% if entry.abstract %}
-<div id="a{{entry.key}}" class="bib-panel" style="display:none;">
-<pre>{{ entry.bibtex | remove: "entry.abstract" }}</pre>
-</div>
-{% else %}
 <div id="a{{entry.key}}" class="bib-panel" style="display:none;">
 <pre>{{ entry.bibtex }}</pre>
 </div>
-{% endif %}
 
+{% if entry.abstract %}
 <div id="b{{entry.key}}" class="bib-panel" style="display:none;">
-<pre>{{entry.abstract}}</pre>
+<pre>{{ entry.abstract }}</pre>
 </div>
+{% endif %}
 
 </div>
 </div>
 </div>
-{% endif %}

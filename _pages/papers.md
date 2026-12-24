@@ -1,19 +1,9 @@
 ---
 title: "Papers"
-layout: gridlay
+layout: page
 sitemap: true
 permalink: /papers/
 ---
-
-<style>
-.jumbotron{
-    padding:3%;
-    padding-bottom:10px;
-    padding-top:10px;
-    margin-top:10px;
-    margin-bottom:30px;
-}
-</style>
 
 ## Archival Publications
 
@@ -22,7 +12,7 @@ permalink: /papers/
 <p class="papers-filter-note" id="papers-filter-note" hidden></p>
 
 
-<div class="jumbotron">
+<div class="jumbotron papers-card">
 {% bibliography --group_by year --group_order descending %}
 </div>
 

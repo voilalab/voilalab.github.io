@@ -4,7 +4,6 @@ email: sfk@gatech.edu
 description: VOILA Research Group at Georgia Tech Machine Learning
 baseurl: ""
 url: "https://voilalab.github.io"
-exturl: "https://voilalab.github.io"
 
 # Google Tag Manager container (Google Analytics is set up inside it). Only loaded
 # in production builds; remove this line to turn analytics off.
@@ -20,9 +19,7 @@ about: >
 information: >
     <a href="mailto:sfk@gatech.edu" target="_blank" rel="noopener noreferrer"><i class="fa fa-envelope fa-1x"></i> Email Sara</a> <br/>
     <a href="/prospective"><i class="fa fa-users fa-1x"></i> Explore openings</a> <br/>
-    <a href="https://github.com/sbryngelson/academic-website-template" target="_blank" rel="noopener noreferrer"><i class="fab fa-github fa-1x"></i> Site template</a> 
-
-
+    <a href="https://github.com/sbryngelson/academic-website-template" target="_blank" rel="noopener noreferrer"><i class="fab fa-github fa-1x"></i> Site template</a>
 
 # Pages shown in navbar
 nav_pages:
@@ -42,34 +39,14 @@ collections:
     output: true
     permalink: /:path
 
-# Conversion
-markdown: kramdown
-highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
 # Markdown Processing
 kramdown:
-  input: GFM
-  hard_wrap: false
-  auto_ids: true
-  footnote_nr: 1
-  entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
-  parse_block_html: true # default for kramdown is false. This will enable using Markdown links
+  parse_block_html: true # enables Markdown syntax inside block HTML tags
 
-
-plugins: 
+plugins:
   - jekyll-scholar
 
 scholar:
-
-  last_name: Fridovich-Keil
-  first_name: Sara
-
   style: citation-style
   locale: en
 
@@ -84,20 +61,14 @@ scholar:
 
   query: "@*"
 
-  bibliography_list_attributes:
-    reversed: "reversed"
-
 exclude:
   - Gemfile
   - Gemfile.lock
-  - update_bootstrap.sh
-  - tags
   - LICENSE
   - .DS_Store
   - node_modules
   - package.json
   - package-lock.json
-  - docs
   - scripts
   - PROJECT_PAGES.md
   - README.md

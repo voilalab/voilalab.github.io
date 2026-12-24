@@ -5,28 +5,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 {% endif %}
 
-<nav class="navbar sticky-top navbar-expand-md navbar-dark bg-dark justify-content-center">
+<nav class="navbar sticky-top">
     <div class="container-fluid">
     <a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/">
         <img src="{{ '/images/logopic/voila_logo.png' | relative_url }}" class="navbar-logo" alt="VOILA Lab">
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav me-auto">
-            <li class="nav-item dropdown">
+    <div class="navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link{% if page.url == '/' %} nav-active{% endif %}" href="{{ site.url }}{{ site.baseurl }}/"><b>Home</b></a>
+            </li>
+            {% for navpage in site.nav_pages %}
                 <li class="nav-item">
-                    <a class="nav-link{% if page.url == '/' %} nav-active{% endif %}" href="{{ site.url }}{{ site.baseurl }}/"><b>Home</b></a>
+                    <a class="nav-link{% if page.url contains navpage.name %} nav-active{% endif %}" href="{{ site.url }}{{ site.baseurl }}/{{ navpage.name }}"><b>{{ navpage.name | capitalize }}</b></a>
                 </li>
-                {% for navpage in site.nav_pages %}
-                    <li class="nav-item">
-                        <a class="nav-link{% if page.url contains navpage.name %} nav-active{% endif %}" href="{{ site.url }}{{ site.baseurl }}/{{navpage.name}}"><b>{% if navpage.display %}{{navpage.display}}{% else %}{{navpage.name | capitalize}}{% endif %}</b></a>
-                    </li>
-                {% endfor %}
-                <li class="nav-item">
-                    <a class="nav-link{% if page.url contains 'group-docs' %} nav-active{% endif %}" href="https://docs.google.com/document/d/1tOEkFUuRrjNbbV6ZiNj0htRF0-wEbfPvPkauJ6V4-RU/edit?tab=t.0"><b>Docs</b></a>
-                </li>
+            {% endfor %}
+            <li class="nav-item">
+                <a class="nav-link" href="https://docs.google.com/document/d/1tOEkFUuRrjNbbV6ZiNj0htRF0-wEbfPvPkauJ6V4-RU/edit?tab=t.0"><b>Docs</b></a>
             </li>
         </ul>
     </div>

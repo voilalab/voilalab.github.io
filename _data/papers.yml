@@ -6,10 +6,6 @@
 #   code:     GitHub repo URL -> renders a CODE button, or `None` if no public code exists
 #   project:  Project-page URL -> renders a PROJECT button
 #   equal:    N -> marks the first N authors as equal contribution (co-first) with *
-#   badge: explicit override for the left-column pill label (e.g. "PREPRINT").
-#          Normally unnecessary: arXiv entries get a PREPRINT badge automatically from
-#          their archiveprefix field, and article/inproceedings/report get JOURNAL/
-#          CONFERENCE/REPORT/DISSERTATION from their bib type.
 #
 # Research page:
 #   themes:   research.yml theme slugs this paper belongs to. Tagged papers count
@@ -53,8 +49,8 @@ nguyen2026bounding:
   short: Compression Error Bounds
   summary: Bounds on the global and local error of compressing signals with grid and neural parameterizations.
 
-# gauen2026boundary:
-  # code:
+gauen2026boundary:
+  code: https://github.com/gauenk/badapt
   # themes:
   # short:
   # summary:

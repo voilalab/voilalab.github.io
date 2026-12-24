@@ -5,7 +5,7 @@ sitemap: true
 permalink: /
 ---
 
-<div id="homeid" class="col-12 col-sm-8">
+<div class="col-12 col-sm-8">
 ## Welcome!
 
 We're the **VOILA Lab at Georgia Tech**.
@@ -22,7 +22,7 @@ Please see our <a href="{{ site.url }}{{ site.baseurl }}/research">research area
 </div>
 
 </div>
-<div id="newsid" class="col-sm-4 col-12" >
+<div class="col-sm-4 col-12">
 <div>
 {% for member in site.data.pi %}
 <div class="jumbotron">
@@ -36,7 +36,6 @@ Please see our <a href="{{ site.url }}{{ site.baseurl }}/research">research area
    {% if member.cv %} <a href="{{ site.url }}{{ site.baseurl }}/{{ member.cv }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s CV"><i class="ai ai-cv-square ai-2x"></i></a> {% endif %}
    {% if member.scholar %} <a href="{{ member.scholar }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s Google Scholar profile"><i class="ai ai-google-scholar-square ai-2x"></i></a> {% endif %}
    {% if member.github %} <a href="{{ member.github }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s GitHub profile"><i class="fab fa-github-square fa-2x"></i></a> {% endif %}
-   {% if member.researchgate %} <a href="{{ member.researchgate }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s ResearchGate profile"><i class="ai ai-researchgate-square ai-2x"></i></a> {% endif %}
   </div>
   </center>
 </div>
@@ -61,7 +60,7 @@ Our lab has a funded PhD fellowship opening (starting Fall 2027) for research in
 <h2>News</h2>
   {% for article in site.data.news limit:10%}
   <p>
-    <span class="news-date">{{ article.display_date | default: article.date }}</span>
+    <span class="news-date">{{ article.date }}</span>
     <br/>
     {{ article.headline }}
   </p>

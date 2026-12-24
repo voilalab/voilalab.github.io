@@ -15,16 +15,26 @@
 
       <p class="footer-copyright">Last updated on {{ "now" | date: "%b %d, %Y" }}<br/>
       &copy; 2026&ndash;{{ "now" | date: "%Y" }} VOILA Lab @ GT</p>
-	</div>
   </div>
 </div>
+</section>
 
 <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top">
   <i class="fas fa-chevron-up"></i>
 </button>
 
-<script src="{{ "/assets/javascript/bootstrap/bootstrap.bundle.min.js" | relative_url }}"></script>
 <script>
+// ── Mobile navbar toggle ───────────────────────────────────────────────────
+(function() {
+  var btn = document.querySelector('.navbar-toggler');
+  var nav = document.getElementById('navbarSupportedContent');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('show');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+})();
+
 // ── Scroll-to-top ──────────────────────────────────────────────────────────
 (function() {
   var btn = document.getElementById('scroll-top-btn');
@@ -36,15 +46,6 @@
     btn.classList.toggle('visible', window.scrollY > 500);
   }, { passive: true });
 })();
-
-// ── Hide empty publication year groups ─────────────────────────────────────
-document.querySelectorAll('h2.bibliography').forEach(function(h2) {
-  var ol = h2.nextElementSibling;
-  if (ol && ol.tagName === 'OL' && !ol.querySelector('.pub-entry')) {
-    h2.style.setProperty('display', 'none', 'important');
-    ol.style.setProperty('display', 'none', 'important');
-  }
-});
 
 // ── Jumbotron entrance animations ──────────────────────────────────────────
 (function() {
@@ -62,6 +63,4 @@ document.querySelectorAll('h2.bibliography').forEach(function(h2) {
     observer.observe(el);
   });
 })();
-
 </script>
-
