@@ -79,9 +79,9 @@ bundle exec jekyll serve
 | Other top-level page | `_pages/{team,research,papers,teaching,prospective}.md` |
 | Navbar items / order | `_config.yml` (`nav_pages:`) |
 | Footer copy / contact links | `_config.yml` (`about:`, `information:`) |
-| Site styling | `_sass/SHB_css.scss` |
+| Site styling | `_sass/site.scss` |
 | A project page | The paper's repository, `docs/`; pinned commit in `_data/projects.yml` |
-| Citation rendering style | `shb.csl` (CSL file) + `_config.yml` (`scholar.style:`) |
+| Citation rendering style | `citation-style.csl` (CSL file) + `_config.yml` (`scholar.style:`) |
 
 ## Common gotchas
 
@@ -100,11 +100,11 @@ _pages/              top-level pages (home, team, research, papers, ...)
 _plugins/            Ruby plugins (news_date_processor.rb)
 _projects/           generated project pages (gitignored; see PROJECT_PAGES.md)
 scripts/             Project page importer and update checker
-_sass/SHB_css.scss   stylesheet
+_sass/site.scss   stylesheet
 assets/              ref.bib, main.scss, vendored JS, downloadable PDFs
 images/              teampic/, research/, logopic/
 .github/workflows/   GitHub Actions (deploy.yml)
-shb.csl              citation style
+citation-style.csl   citation style
 ```
 
 ## Template 

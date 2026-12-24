@@ -72,7 +72,7 @@ scholar:
   last_name: Fridovich-Keil
   first_name: Sara
 
-  style: shb
+  style: citation-style
   locale: en
 
   source: assets/

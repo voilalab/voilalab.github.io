@@ -8,4 +8,4 @@ $baseurl: "{{ site.url }}{{ site.baseurl }}";
 @import "bootstrap/bootstrap";
 
 // Site-specific overrides (keep last so it wins)
-@import "SHB_css";
+@import "site";
