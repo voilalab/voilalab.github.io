@@ -80,6 +80,7 @@ module Jekyll
     end
 
     def venue(entry)
+      return 'PhD dissertation' if entry.type == :phdthesis
       return 'Preprint' if entry[:archiveprefix] || (entry[:booktitle].nil? && entry[:journal].nil?)
       name = entry[:booktitle] || entry[:journal]
       Venue.short(name) || clean(name)

@@ -9,7 +9,7 @@
 #   badge: explicit override for the left-column pill label (e.g. "PREPRINT").
 #          Normally unnecessary: arXiv entries get a PREPRINT badge automatically from
 #          their archiveprefix field, and article/inproceedings/report get JOURNAL/
-#          CONFERENCE/REPORT from their bib type.
+#          CONFERENCE/REPORT/DISSERTATION from their bib type.
 #
 # Research page:
 #   themes:   research.yml theme slugs this paper belongs to. Tagged papers count
@@ -191,6 +191,12 @@ fridovich-keil2023kplanes:
   short: K-Planes
   summary: Factorizes dynamic scenes into planes over space, time and appearance for fast, interpretable 4D radiance fields.
   featured: true
+
+fridovich-keil2023photorealistic:
+  code: None
+  # themes:
+  # short:
+  # summary:
 
 ghosh2023volumetric:
   code: https://github.com/sarafridov/volumetric-propeller
