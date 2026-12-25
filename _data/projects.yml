@@ -13,3 +13,5 @@
   ref: 4bd50366bd42f5dfdceeb2b59ca53f1949f42443
 - repo: voilalab/uncertainty_quantification_LPN  # voilalab/uncertainty_quantification_LPN#2
   ref: 52ccf3663db737c9e538a69cbbacf524ac594474
+- repo: voilalab/CARE-INR
+  ref: 9c0a3a1bd421fe241c5c14068afcdf0235af360a
