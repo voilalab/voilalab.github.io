@@ -63,7 +63,11 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.5rem;
 }
 
-h1 { font-size: 2rem; }
+h1 {
+  font-size: calc(1.375rem + 1.5vw);
+
+  @media (min-width: 1200px) { font-size: 2.5rem; }
+}
 
 h2 {
   font-size: 1.45rem;
@@ -80,7 +84,7 @@ h2 {
 h3 { font-size: 1.2rem; }
 h4 { font-size: 1.1rem; }
 h5 { font-size: 1.0rem; font-weight: 600; }
-h6 { font-size: 0.9rem; font-weight: 600; }
+h6 { font-size: 1.0rem; font-weight: 600; }
 
 // Section label style for h5 used in footer
 section h5, .panel-footer h5 {
@@ -101,6 +105,15 @@ p {
 ul, ol {
   margin-top: 0;
   margin-bottom: 1rem;
+}
+
+// Keep superscripts from making their line taller
+sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
 }
 
 pre {
@@ -357,7 +370,8 @@ ol.bibliography {
 }
 
 .navbar-toggler {
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 1.25rem;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 6px;
