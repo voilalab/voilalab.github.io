@@ -97,7 +97,7 @@ _data/               structured content (people, news, research, alumni, ...)
 _includes/           partials used by layouts
 _layouts/            page templates
 _pages/              top-level pages (home, team, research, papers, ...)
-_plugins/            Ruby plugins (research_papers.rb, venue.rb)
+_plugins/            Ruby plugins (paper_order.rb, research_papers.rb, venue.rb)
 _projects/           generated project pages (gitignored; see PROJECT_PAGES.md)
 scripts/             project page importer, update checker, and paper checks
 _sass/site.scss      stylesheet

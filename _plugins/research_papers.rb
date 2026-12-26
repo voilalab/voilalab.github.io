@@ -33,7 +33,8 @@ module Jekyll
         meta['code'] = nil if meta['code'].to_s.strip.casecmp('none').zero?
         meta['title'] ||= clean(entry[:title])
         meta['year'] ||= entry[:year].to_s.to_i
-        meta['month'] ||= month_number(entry[:month])
+        meta['month'] ||= PaperOrder.month_number(entry[:month])
+        meta['day'] ||= entry[:day]&.to_s
         meta['venue'] ||= venue(entry)
         meta['paper_url'] ||= entry[:doi] ? "https://doi.org/#{entry[:doi]}" : entry[:url]&.to_s
       end
@@ -45,11 +46,12 @@ module Jekyll
       recent_years = (opts['recent_years'] || 2).to_i
       cutoff = Time.now.year - recent_years + 1
 
-      order = papers.keys
       research['themes'].each do |theme|
         slug = theme['slug']
         tagged = papers.values.select { |m| m.is_a?(Hash) && m['year'] && Array(m['themes']).include?(slug) }
-        newest_first = tagged.sort_by { |m| [-m['year'], -m['month'].to_i, order.index(m['key'])] }
+        newest_first = tagged.sort_by do |m|
+          PaperOrder.key(year: m['year'], month: m['month'], day: m['day'], title: m['title'])
+        end
 
         featured = newest_first.select { |m| m['featured'] }
         # Among recent papers, published work takes priority over preprints.
@@ -72,11 +74,6 @@ module Jekyll
 
     def clean(text)
       text.to_s.gsub(/[{}]/, '').gsub(/\s+/, ' ').strip
-    end
-
-    def month_number(month)
-      return nil if month.nil?
-      Date::ABBR_MONTHNAMES.index(month.to_s[0, 3].capitalize) || month.to_s.to_i
     end
 
     def venue(entry)
