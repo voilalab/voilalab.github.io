@@ -1,11 +1,15 @@
 name: New team page entry
 description: I am a new lab member and do not yet appear on the team page
-title: "[New team member] "
 labels:
   - new
 assignees:
   - bburns-ds
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Give this issue a specific title above**, for example "Add Jane Doe to the team page".
+
   - type: input
     id: name
     attributes:
@@ -15,7 +19,7 @@ body:
       required: true
 
   - type: input
-    id: info
+    id: role
     attributes:
       label: Role
       placeholder: PhD student

@@ -1,16 +1,21 @@
 name: Paper acceptance
 description: A paper of ours has been accepted to a conference, journal, or workshop
-title: "[Paper acceptance] "
 labels:
   - update
 assignees:
   - bburns-ds
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Give this issue a specific title above**, for example "KLIP accepted to CVPR 2026".
+
   - type: input
     id: acceptance-date
     attributes:
       label: Acceptance date
-      placeholder: March 15, 2026
+      description: YYYY-MM-DD
+      placeholder: "2026-03-15"
     validations:
       required: true
 
