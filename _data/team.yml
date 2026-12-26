@@ -24,7 +24,6 @@ pi:
   cv: assets/sara_cv.pdf
   scholar: https://scholar.google.com/citations?user=9xF7M6wAAAAJ&hl=en
   github: https://github.com/sarafridov
-  linkedin: https://www.linkedin.com/in/sara-fridovich-keil-3aa744160/
 
 # Fields: name, photo, role, notes, email, website, scholar, github, linkedin
 members:
