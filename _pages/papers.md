@@ -5,15 +5,23 @@ sitemap: true
 permalink: /papers/
 ---
 
-## Archival Publications
+## Publications
 
 <p class="text-muted" style="font-size:0.9em;">* denotes equal contribution</p>
 
 <p class="papers-filter-note" id="papers-filter-note" hidden></p>
 
 
-<div class="jumbotron papers-card">
-{% bibliography --group_by year --group_order descending %}
+<div class="jumbotron papers-card" markdown="0">
+{% assign years = site.data.publications | group_by: "year" %}
+{% for year in years %}
+<h2 class="bibliography">{{ year.name }}</h2>
+<ol class="bibliography">
+{% for paper in year.items %}
+<li>{% include paper-entry.html paper=paper %}</li>
+{% endfor %}
+</ol>
+{% endfor %}
 </div>
 
 <script>

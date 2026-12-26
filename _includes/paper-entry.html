@@ -1,0 +1,45 @@
+{%- assign paper = include.paper -%}
+<div class="pub-entry"{% if paper.themes.size > 0 %} data-themes="{{ paper.themes | join: ' ' }}"{% endif %}>
+<h3 class="visually-hidden" id="pub-{{ paper.key }}">{{ paper.title | escape }}</h3>
+<div class="row">
+<div class="col-2 d-none d-md-block pub-badge-col">
+{%- case paper.kind -%}
+{%- when "Preprint" -%}{%- assign badge = "btn-warning" -%}
+{%- when "Journal" -%}{%- assign badge = "btn-primary" -%}
+{%- when "Conference" -%}{%- assign badge = "btn-success" -%}
+{%- else -%}{%- assign badge = "btn-danger" -%}
+{%- endcase %}
+<span class="btn {{ badge }} pub-type-badge Disabled">{{ paper.kind | upcase }}</span>
+</div>
+
+<div class="col-12 col-md-10">
+<div id="{{ paper.key }}">
+<div class="csl-block">{{ paper.title | escape }}</div>
+<div class="csl-block">{% include paper-authors.html paper=paper %}</div>
+{%- comment %} Mobile shows the short venue label in place of the full name. {% endcomment %}
+{%- if paper.kind == "Preprint" or paper.kind == "Dissertation" or paper.venue_short == paper.venue_full %}
+<div class="csl-indent">{{ paper.venue_full | escape }}</div>
+{%- else %}
+<div class="csl-indent"><span class="venue-full">{{ paper.venue_full | escape }}</span><span class="venue-short">{{ paper.venue_short | escape }}</span></div>
+{%- endif %}
+</div>
+
+<div>
+{% if paper.project %}<a href="{{ paper.project }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">PROJECT</a>{% endif %}
+{% if paper.paper_url %}<a href="{{ paper.paper_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">PAPER</a>{% endif %}
+{% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener noreferrer" class="btn btn-info bib-btn">CODE</a>{% endif %}
+<button type="button" class="btn btn-info bib-btn bib-toggle" style="opacity:0.7;" data-bib-target="a{{ paper.key }}">BIB</button>
+{% if paper.abstract %}<button type="button" class="btn btn-info bib-btn bib-toggle" style="opacity:0.7;" data-bib-target="b{{ paper.key }}">ABSTRACT</button>{% endif %}
+</div>
+
+<div id="a{{ paper.key }}" class="bib-panel" style="display:none;">
+<pre>{{ paper.bibtex | escape }}</pre>
+</div>
+{% if paper.abstract %}
+<div id="b{{ paper.key }}" class="bib-panel" style="display:none;">
+<pre>{{ paper.abstract | escape }}</pre>
+</div>
+{% endif %}
+</div>
+</div>
+</div>
