@@ -1,0 +1,16 @@
+# Courses on the teaching page, newest first.
+- code: ECE 8803
+  name: Foundations of Computational Imaging
+  semesters:
+    - Spring 2027
+    - Fall 2025
+
+- code: ECE 7750
+  name: Mathematical Foundations of Machine Learning
+  semesters:
+    - Fall 2026
+
+- code: ECE 2026
+  name: Introduction to Signal Processing
+  semesters:
+    - Spring 2026
