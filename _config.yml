@@ -9,26 +9,6 @@ url: "https://voilalab.github.io"
 # in production builds; remove this line to turn analytics off.
 google_tag_manager: GTM-T57C95F7
 
-# Footer info
-about: >
-    <a href="https://ml.gatech.edu/" target="_blank" rel="noopener noreferrer">Machine Learning Center</a><br/>
-    <a href="https://ece.gatech.edu/" target="_blank" rel="noopener noreferrer">School of ECE</a><br/>
-    <a href="https://coe.gatech.edu/" target="_blank" rel="noopener noreferrer">College of Engineering</a><br/>
-    Georgia Tech
-
-information: >
-    <a href="mailto:sfk@gatech.edu" target="_blank" rel="noopener noreferrer"><i class="fa fa-envelope fa-1x"></i> Email Sara</a> <br/>
-    <a href="/prospective"><i class="fa fa-users fa-1x"></i> Explore openings</a> <br/>
-    <a href="https://github.com/sbryngelson/academic-website-template" target="_blank" rel="noopener noreferrer"><i class="fab fa-github fa-1x"></i> Site template</a>
-
-# Pages shown in navbar
-nav_pages:
-  - name: team
-  - name: research
-  - name: papers
-  - name: teaching
-  - name: prospective
-
 include:
   - _pages
 
