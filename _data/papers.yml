@@ -1,6 +1,6 @@
 # Per-paper metadata, keyed by bib citation key (entry.key). All fields optional.
-# Keys must match ref.bib exactly. Used by the papers page (_layouts/bibtemplate.html)
-# and the research page (_pages/research.md, via _plugins/research_papers.rb).
+# Keys must match ref.bib exactly. _plugins/papers.rb combines this file with ref.bib
+# for the papers and research pages.
 #
 # Papers page:
 #   code:     GitHub repo URL -> renders a CODE button, or `None` if no public code exists
