@@ -71,14 +71,14 @@ bundle exec jekyll serve
 | Want to change... | Edit |
 |---|---|
 | A paper | `assets/ref.bib` (BibTeX) |
-| A team member | `_data/team_members.yml`; photo in `images/teampic/` |
+| People (PI, members, alumni) or the group photo | `_data/team.yml`; photos in `images/teampic/` |
 | News blurb | `_data/news.yml` |
+| Openings text (Home and Prospective) | `_data/openings.yml` |
+| Course list | `_data/teaching.yml` |
 | Research area card | `_data/research.yml`; thumbnail SVG in `images/research/` |
-| PI bio | `_data/pi.yml` |
 | Home page copy | `_pages/home.md` |
 | Other top-level page | `_pages/{team,research,papers,teaching,prospective}.md` |
-| Navbar items / order | `_config.yml` (`nav_pages:`) |
-| Footer copy / contact links | `_config.yml` (`about:`, `information:`) |
+| Navbar and footer links | `_data/navigation.yml` |
 | Site styling | `_sass/site.scss` |
 | A project page | The paper's repository, `docs/`; pinned commit in `_data/projects.yml` |
 | Citation rendering style | `citation-style.csl` (CSL file) + `_config.yml` (`scholar.style:`) |
@@ -93,7 +93,7 @@ bundle exec jekyll serve
 
 ```
 _config.yml          site-wide config
-_data/               structured content (people, news, research, alumni, ...)
+_data/               structured content (people, news, openings, navigation, ...)
 _includes/           partials used by layouts
 _layouts/            page templates
 _pages/              top-level pages (home, team, research, papers, ...)
