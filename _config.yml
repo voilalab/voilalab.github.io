@@ -53,8 +53,7 @@ scholar:
   source: assets/
   bibliography: ref.bib
   bibliography_template: bibtemplate
-  sort_by: year, month
-  order: descending
+  # Papers are sorted by _plugins/paper_order.rb, not by sort_by/order here.
 
   replace_strings: true
   join_strings: true
