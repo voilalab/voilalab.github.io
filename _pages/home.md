@@ -24,22 +24,21 @@ Please see our <a href="{{ site.url }}{{ site.baseurl }}/research">research area
 </div>
 <div class="col-sm-4 col-12">
 <div>
-{% for member in site.data.pi %}
+{% assign member = site.data.team.pi %}
 <div class="jumbotron">
    <center>
-	 <a href="{{site.url}}{{site.baseurl}}/team"><img src="{{site.url}}{{site.baseurl}}/images/teampic/{{ member.photo }}.jpeg" width="75%" style="display:inline-block; margin-left:auto; margin-right:auto; margin-bottom:5px;" alt="Photo of {{ member.name }}"/></a>
+	 <a href="{{ '/team/' | relative_url }}"><img src="{{ '/images/teampic/' | append: member.photo | relative_url }}" width="75%" style="display:inline-block; margin-left:auto; margin-right:auto; margin-bottom:5px;" alt="Photo of {{ member.name }}"/></a>
    <h5>{{ member.name }}</h5>
-   <h6>{{ member.info }}</h6>
+   <h6>{{ member.role }}<br/>{{ member.affiliations_short | join: "<br/>" }}</h6>
    <div style="margin-bottom:5px">
-   {% if member.gt %}<a href="{{ member.gt }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s Georgia Tech profile"><i class="ai ai-archive-square ai-2x"></i></a> {% endif %}
+   {% if member.website %}<a href="{{ member.website }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s Georgia Tech profile"><i class="ai ai-archive-square ai-2x"></i></a> {% endif %}
    {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank" rel="noopener noreferrer" aria-label="Email {{ member.name }}"><i class="fa fa-envelope-square fa-2x"></i></a> {% endif %}
-   {% if member.cv %} <a href="{{ site.url }}{{ site.baseurl }}/{{ member.cv }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s CV"><i class="ai ai-cv-square ai-2x"></i></a> {% endif %}
+   {% if member.cv %} <a href="{{ member.cv | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s CV"><i class="ai ai-cv-square ai-2x"></i></a> {% endif %}
    {% if member.scholar %} <a href="{{ member.scholar }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s Google Scholar profile"><i class="ai ai-google-scholar-square ai-2x"></i></a> {% endif %}
    {% if member.github %} <a href="{{ member.github }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ member.name }}'s GitHub profile"><i class="fab fa-github-square fa-2x"></i></a> {% endif %}
   </div>
   </center>
 </div>
-{% endfor %}
 </div>
 </div>
 <div class="col-sm-12">
