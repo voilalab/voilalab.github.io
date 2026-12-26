@@ -495,8 +495,10 @@ ol.bibliography {
 // ─── Buttons ─────────────────────────────────────────────────────────────────
 
 .btn {
-  display: inline-block;
-  text-align: center;
+  // Flex centers the label when min-height is taller than the text
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
   vertical-align: middle;
   user-select: none;
@@ -925,7 +927,6 @@ a:hover .fa-2x, a:hover .ai-2x {
   border: none;
   width: auto;
   cursor: default;
-  display: inline-block;
 }
 
 .bib-btn {
