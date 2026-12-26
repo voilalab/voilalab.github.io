@@ -24,6 +24,8 @@ kramdown:
   parse_block_html: true # enables Markdown syntax inside block HTML tags
 
 exclude:
+  - _site
+  - _previews # builds of front-end options
   - Gemfile
   - Gemfile.lock
   - LICENSE
