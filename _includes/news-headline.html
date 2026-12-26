@@ -1,0 +1,2 @@
+{%- comment -%} One news headline as inline HTML. External links open in a new tab. {%- endcomment -%}
+{{- include.article.headline | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '<a href="http', '<a target="_blank" rel="noopener noreferrer" href="http' -}}

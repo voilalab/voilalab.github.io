@@ -59,9 +59,9 @@ Our lab has a funded PhD fellowship opening (starting Fall 2027) for research in
 <h2>News</h2>
   {% for article in site.data.news limit:10%}
   <p>
-    <span class="news-date">{{ article.date }}</span>
+    <span class="news-date">{{ article.date | date_to_long_string: "ordinal", "US" }}</span>
     <br/>
-    {{ article.headline }}
+    {% include news-headline.html article=article %}
   </p>
   {% endfor %}
   
