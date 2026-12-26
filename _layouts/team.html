@@ -1,0 +1,36 @@
+---
+layout: page
+---
+{%- assign team = site.data.team -%}
+{%- assign group = team.group_photo -%}
+{%- assign pi = team.pi -%}
+{{ content }}
+<figure>
+<img src="{{ '/images/teampic/' | append: group.image | relative_url }}" width="{{ group.width }}" height="{{ group.height }}" alt="{{ group.alt }}">
+<figcaption>{{ group.caption | rich_text_inline }}</figcaption>
+</figure>
+
+<section class="pi">
+<img src="{{ '/images/teampic/' | append: pi.photo | relative_url }}" alt="Photo of {{ pi.name }}">
+<h2>{{ pi.name }}</h2>
+<p>{{ pi.title }}<br>{{ pi.affiliations | join: "<br>" }}</p>
+{% include person-links.html person=pi %}
+</section>
+
+<section class="members">
+<h2 id="members">Members</h2>
+<ul>
+{% for member in team.members %}
+<li>
+<img src="{{ '/images/teampic/' | append: member.photo | relative_url }}" alt="Photo of {{ member.name }}">
+<h3>{{ member.name }}</h3>
+<p>{{ member.role }}{% if member.notes %}<br>{{ member.notes }}{% endif %}</p>
+{% include person-links.html person=member %}
+</li>
+{% endfor %}
+</ul>
+</section>
+
+{% include alumni.html heading="PhD alumni" people=team.alumni.phd %}
+{% include alumni.html heading="MS alumni" people=team.alumni.ms %}
+{% include alumni.html heading="Undergraduate alumni" people=team.alumni.undergrad %}

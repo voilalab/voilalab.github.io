@@ -1,4 +1,6 @@
-{%- for link in include.links -%}
+<ul>
+{% for link in include.links %}
+<li>
 {%- if link.url contains '://' -%}
 <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
 {%- elsif link.url -%}
@@ -6,5 +8,6 @@
 {%- else -%}
 {{ link.label }}
 {%- endif -%}
-{%- unless forloop.last -%}<br/>{%- endunless -%}
-{%- endfor -%}
+</li>
+{% endfor %}
+</ul>

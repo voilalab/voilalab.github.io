@@ -4,6 +4,8 @@
 # selection:
 #   max_per_theme: most papers listed on a card (featured papers always shown)
 #   recent_years:  papers from the last N years (counting this one) count as recent
+#
+# Each theme can also have a `description`: 1-2 sentences for prospective students.
 selection:
   max_per_theme: 4
   recent_years: 2

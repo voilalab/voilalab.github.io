@@ -12,11 +12,10 @@ layout: null
     <lastBuildDate>{{ site.time | date: "%a, %d %b %Y %H:%M:%S %z" }}</lastBuildDate>
     <generator>Jekyll</generator>
     {% for article in site.data.news limit:20 %}
-    {% assign headline_text = article.headline | markdownify | strip_html | strip %}
-    {% assign article_id = article.date | date: "%Y-%m-%d" | append: "-" | append: headline_text | truncatewords: 6, "" | slugify %}
+    {% assign article_id = article | news_id %}
     <item>
       <title>{{ article.date | date_to_long_string: "ordinal", "US" | xml_escape }}</title>
-      <description>{% capture headline %}{% include news-headline.html article=article %}{% endcapture %}{{ headline | xml_escape }}</description>
+      <description>{{ article.headline | rich_text_inline | xml_escape }}</description>
       <pubDate>{{ article.date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>
       <link>{{ site.url }}{{ site.baseurl }}/allnews.html#news-{{ article_id }}</link>
       <guid isPermaLink="false">{{ site.url }}{{ site.baseurl }}/allnews.html#news-{{ article_id }}</guid>

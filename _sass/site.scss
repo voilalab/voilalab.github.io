@@ -1,3 +1,6 @@
+// Plain starting point for front-end options: the lab's colours and base type, and only
+// enough layout to read the pages. Project pages also rely on the base element styles.
+
 // ─── Design tokens ──────────────────────────────────────────────────────────
 
 :root {
@@ -13,16 +16,6 @@
   --transition:     0.18s ease;
 }
 
-$gtgold:     #c0995e !default;
-$darkgray:   #1c1e1f !default;   // kept dark on purpose: used as text color on gold elements
-$pagebg:     #f7f7f7 !default;
-
-$myprimary:  #9e7a3e !default;
-$mysuccess:  #4a7453 !default;
-$mydanger:   #2a5f57 !default;
-$mywarning:  #263c4a !default;
-$myinfo:     #555555 !default;
-
 
 // ─── Base ────────────────────────────────────────────────────────────────────
 
@@ -32,7 +25,7 @@ $myinfo:     #555555 !default;
 
 body {
   margin: 0;
-  background-color: $pagebg;
+  background-color: #f7f7f7;
   color: var(--text-primary);
   font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
                sans-serif;
@@ -77,25 +70,10 @@ h2 {
   display: inline-block;
 }
 
-.jumbotron h2 {
-  display: block;
-}
-
 h3 { font-size: 1.2rem; }
 h4 { font-size: 1.1rem; }
 h5 { font-size: 1.0rem; font-weight: 600; }
 h6 { font-size: 1.0rem; font-weight: 600; }
-
-// Section label style for h5 used in footer
-section h5, .panel-footer h5 {
-  font-family: "IBM Plex Sans", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.75rem;
-}
 
 p {
   margin-top: 0;
@@ -151,677 +129,6 @@ img {
 }
 
 
-// ─── Layout & grid ───────────────────────────────────────────────────────────
-
-.container-fluid {
-  width: 100%;
-  max-width: 1000px;
-  margin-inline: auto;
-  padding-inline: 12px;
-}
-
-.container-footer {
-  margin-inline: auto;
-  max-width: 1000px;
-  padding-inline: 24px;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  margin-inline: -12px;
-
-  > * {
-    flex-shrink: 0;
-    width: 100%;
-    max-width: 100%;
-    padding-inline: 12px;
-  }
-}
-
-.col-12 { flex: 0 0 auto; width: 100%; }
-.col-2  { flex: 0 0 auto; width: 16.666667%; }
-
-// Must come before the .d-md-block media query, which overrides it.
-.d-none { display: none !important; }
-
-@media (min-width: 576px) {
-  .col-sm-2  { flex: 0 0 auto; width: 16.666667%; }
-  .col-sm-3  { flex: 0 0 auto; width: 25%; }
-  .col-sm-4  { flex: 0 0 auto; width: 33.333333%; }
-  .col-sm-8  { flex: 0 0 auto; width: 66.666667%; }
-  .col-sm-9  { flex: 0 0 auto; width: 75%; }
-  .col-sm-12 { flex: 0 0 auto; width: 100%; }
-}
-
-@media (min-width: 768px) {
-  .col-md-10 { flex: 0 0 auto; width: 83.333333%; }
-  .d-md-block { display: block !important; }
-}
-
-.px-0   { padding-left: 0 !important; padding-right: 0 !important; }
-.text-muted { color: var(--text-muted) !important; }
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
-
-// ─── Research chips ───────────────────────────────────────────────────────────
-
-.research-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 8px 0 16px;
-}
-
-.chip {
-  display: inline-block;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 4px 13px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  transition: border-color var(--transition), color var(--transition),
-              background-color var(--transition);
-
-  &:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: rgba(192, 153, 94, 0.08);
-  }
-}
-
-
-// ─── Scroll-to-top button ────────────────────────────────────────────────────
-
-.scroll-top-btn {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.25s ease, transform 0.25s ease,
-              color var(--transition), border-color var(--transition),
-              background-color var(--transition);
-  z-index: 999;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-
-  &.visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
-
-  &:hover {
-    color: var(--gold);
-    border-color: var(--gold);
-    background: rgba(192, 153, 94, 0.1);
-  }
-
-  i { font-size: 0.85rem; }
-}
-
-
-// ─── Pub year headers ────────────────────────────────────────────────────────
-
-h2.bibliography {
-  font-family: "IBM Plex Sans", sans-serif;
-  font-size: 0.72rem !important;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 28px 0 12px;
-  padding-bottom: 0;
-  border: none !important;
-
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-}
-
-ol.bibliography {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  li {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-}
-
-
-// ─── Navbar ──────────────────────────────────────────────────────────────────
-
-.sticky-top {
-  position: sticky;
-  top: 0;
-  z-index: 1020;
-}
-
-.navbar {
-  margin-bottom: 28px;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-  padding: 0.55rem 0;
-
-  > .container-fluid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.navbar-brand {
-  display: inline-block;
-  padding: 0;
-  margin-right: 1.25rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: opacity var(--transition);
-
-  &:hover, &:focus {
-    color: #000;
-    text-decoration: none;
-  }
-}
-
-.navbar-logo {
-  display: block;
-  height: 38px;
-  width: auto;
-  border-radius: 0;
-  transform: translateY(4px);
-}
-
-.navbar-toggler {
-  padding: 0.25rem 0.75rem;
-  font-size: 1.25rem;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.navbar-toggler-icon {
-  display: inline-block;
-  width: 1.5em;
-  height: 1.5em;
-  vertical-align: middle;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%280, 0, 0, 0.6%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
-}
-
-.navbar-collapse {
-  display: none;
-  flex-basis: 100%;
-  flex-grow: 1;
-
-  &.show {
-    display: block;
-  }
-}
-
-.navbar-nav {
-  display: flex;
-  flex-direction: column;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.nav-link {
-  display: block;
-  color: var(--gold);
-  font-size: 1.05rem;
-  font-weight: 500;
-  padding: 0.5rem 0.85rem;
-  text-decoration: none;
-  transition: color var(--transition);
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0.85rem;
-    right: 0.85rem;
-    height: 2px;
-    background: var(--gold);
-    transform: scaleX(0);
-    transition: transform 0.2s ease;
-    border-radius: 1px;
-  }
-
-  &:hover, &:focus, &.nav-active {
-    color: var(--gold-light);
-    text-decoration: none;
-
-    &::after { transform: scaleX(1); }
-  }
-}
-
-@media (min-width: 768px) {
-  .navbar-toggler {
-    display: none;
-  }
-
-  .navbar-collapse {
-    display: flex !important;
-    flex-basis: auto;
-    align-items: center;
-  }
-
-  .navbar-nav {
-    flex-direction: row;
-  }
-}
-
-
-// ─── Jumbotron / Cards ───────────────────────────────────────────────────────
-
-// Entrance animation — plays via keyframe when .anim-done is added by JS.
-// Content is always visible without JS; animation is purely additive.
-@keyframes cardSlideUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.jumbotron.anim-done {
-  animation: cardSlideUp 0.45s ease both;
-}
-
-.jumbotron.anim-done:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.jumbotron {
-  padding: 24px 24px 16px;
-  margin-top: 22px;
-  margin-bottom: 22px;
-  background-color: var(--surface);
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  position: relative;
-
-  // Subtle gold left accent
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 16px;
-    bottom: 16px;
-    width: 3px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    border-radius: 0 2px 2px 0;
-    opacity: 0.5;
-  }
-}
-
-.jumbotron.papers-card {
-  padding: 10px 3%;
-  margin-top: 10px;
-  margin-bottom: 30px;
-}
-
-
-// ─── Buttons ─────────────────────────────────────────────────────────────────
-
-.btn {
-  // Flex centers the label when min-height is taller than the text
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  vertical-align: middle;
-  user-select: none;
-  border: 1px solid transparent;
-  line-height: 1.5;
-  cursor: pointer;
-  margin: 3px 4px 3px 0;
-  padding: 4px 12px;
-  min-height: 26px;
-  font-size: 0.88rem;
-  font-family: "IBM Plex Sans", sans-serif;
-  font-weight: 500;
-  border-radius: 6px;
-  letter-spacing: 0.01em;
-  transition: background-color var(--transition), border-color var(--transition),
-              box-shadow var(--transition), opacity var(--transition);
-
-  &:hover, &:focus {
-    text-decoration: none;
-  }
-}
-
-@mixin btn-variant($color) {
-  color: #fff;
-  background: $color;
-  border-color: $color;
-
-  &:hover, &:focus {
-    color: #fff;
-    background: darken($color, 6%);
-    border-color: darken($color, 6%);
-    box-shadow: 0 0 0 0.15rem rgba($color, 0.28);
-  }
-
-  &:active {
-    color: #fff;
-    background-color: darken($color, 8%);
-    border-color: darken($color, 8%);
-  }
-}
-
-.btn-primary { @include btn-variant($myprimary); }
-.btn-success { @include btn-variant($mysuccess); }
-.btn-danger  { @include btn-variant($mydanger); }
-.btn-warning {
-  @include btn-variant($mywarning);
-  color: darken(#fff, 5%);
-}
-.btn-info {
-  @include btn-variant($myinfo);
-  color: darken(#fff, 5%);
-}
-
-.Disabled {
-  pointer-events: none;
-  cursor: not-allowed;
-  box-shadow: none;
-  opacity: 0.6;
-}
-
-
-// ─── Footer ──────────────────────────────────────────────────────────────────
-
-#footer {
-  margin-top: 48px;
-  border-top: 1px solid var(--border);
-  padding-top: 32px;
-  padding-bottom: 28px;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-
-  a {
-    color: var(--text-muted);
-    transition: color var(--transition);
-
-    &:hover {
-      color: var(--gold);
-      text-decoration: none;
-    }
-  }
-}
-
-.panel-footer {
-  padding-top: 8px;
-}
-
-.footer-copyright {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 0.80rem;
-  color: #888;
-  line-height: 1.6;
-}
-
-
-// ─── Accessibility ───────────────────────────────────────────────────────────
-
-.skip-to-content {
-  position: absolute;
-  top: -48px;
-  left: 0;
-  background: $gtgold;
-  color: $darkgray;
-  padding: 10px 16px;
-  text-decoration: none;
-  z-index: 1000;
-  font-weight: 600;
-  border-radius: 0 0 6px 0;
-  transition: top 0.2s ease;
-
-  &:focus {
-    top: 0;
-  }
-}
-
-
-// ─── News items ──────────────────────────────────────────────────────────────
-
-.news-date {
-  display: inline-block;
-  color: var(--gold);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.news-year {
-  color: var(--gold);
-  margin-top: 22px;
-  margin-bottom: 15px;
-}
-
-.news-item {
-  margin-bottom: 22px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-
-  &:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .news-item-date {
-    margin-bottom: 8px;
-    color: var(--gold);
-    font-weight: 600;
-  }
-
-  p:last-child {
-    margin: 0;
-  }
-}
-
-
-// ─── Research card grid ──────────────────────────────────────────────────────
-
-.research-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
-  margin-top: 20px;
-}
-
-.research-card {
-  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-raised) 100%);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  position: relative;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 16px;
-    bottom: 16px;
-    width: 3px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    border-radius: 0 2px 2px 0;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-    z-index: 1;
-  }
-
-  &:hover {
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
-    transform: translateY(-3px);
-
-    &::before { opacity: 1; }
-
-    .research-thumb { transform: scale(1.03); }
-  }
-}
-
-.research-thumb {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 400 / 140;
-  object-fit: cover;
-  border-bottom: 1px solid var(--border);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.research-body {
-  padding: 20px 24px 18px;
-}
-
-.research-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #000;
-  margin-top: 0;
-  margin-bottom: 8px;
-  line-height: 1.3;
-}
-
-.research-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 8px;
-  padding-top: 10px;
-}
-
-.research-papers {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 10px;
-}
-
-.research-paper {
-  margin-bottom: 11px;
-
-  &:last-child { margin-bottom: 0; }
-}
-
-.research-paper-name {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text-primary);
-
-  &:hover { color: var(--gold); }
-}
-
-.research-paper-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 2px 0;
-}
-
-.research-paper-venue {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-right: 3px;
-}
-
-.research-paper-icon {
-  font-size: 0.8rem;
-  line-height: 1;
-  color: var(--text-muted);
-  padding: 0 2px;
-  transition: color var(--transition);
-
-  &:hover { color: var(--gold); text-decoration: none; }
-}
-
-.research-paper-summary {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin: 1px 0 0;
-}
-
-.research-all {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--gold);
-
-  i { font-size: 0.65rem; margin-left: 3px; }
-}
-
-.papers-filter-note {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-
-  a { margin-left: 6px; }
-}
-
-
-// ─── Lists ───────────────────────────────────────────────────────────────────
-
-.jumbotron ul {
-  padding-left: 1.4rem;
-  margin-bottom: 0.5rem;
-}
-
-.jumbotron ul li {
-  margin-bottom: 0.3rem;
-  line-height: 1.6;
-}
-
-
 // ─── Tables ──────────────────────────────────────────────────────────────────
 
 table {
@@ -854,180 +161,69 @@ tr:last-child td {
 }
 
 
-// ─── Social / profile icon links ─────────────────────────────────────────────
+// ─── Layout ──────────────────────────────────────────────────────────────────
 
-a .fa-2x, a .ai-2x {
-  color: var(--secondary);
-  transition: color var(--transition);
+body > header, main, body > footer {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 12px;
 }
 
-a:hover .fa-2x, a:hover .ai-2x {
-  color: var(--gold);
+body > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+
+  img { height: 38px; width: auto; border-radius: 0; }
 }
 
-
-// ─── PI info & team member cards ─────────────────────────────────────────────
-
-.pi-info {
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--text-primary);
-
-  i {
-    font-style: normal;
-    font-weight: 600;
-    color: #000;
-  }
-
-  b {
-    color: var(--gold);
-    font-weight: 600;
-  }
-}
-
-.member-role, .member-notes {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--gold);
-  letter-spacing: 0.02em;
-  margin: 2px 0 6px;
-}
-
-
-// ─── Publication entries ──────────────────────────────────────────────────────
-
-.pub-badge-col {
-  margin: 4px 0 0;
+nav ul, .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
   padding: 0;
-  text-align: center;
+  margin-bottom: 0.5rem;
 }
 
-.pub-entry {
-  margin-bottom: 20px;
+[aria-current="page"] { text-decoration: underline; }
 
-  // Each entry sits in its own li, so check the li's position
-  li:last-child > & {
-    margin-bottom: 0;
-  }
+// Direct children only, so these don't reach into project pages
+main > section {
+  margin-top: 2rem;
 
-  .csl-block, .csl-indent {
-    margin: 0;
-    padding: 0;
-    text-indent: 0;
-  }
-
-  .csl-block:first-child {
-    font-weight: 600;
-  }
-
-  .equal-contrib {
-    cursor: help;
-  }
-
-  // Short venue label, swapped in for the full name on mobile (see Mobile below)
-  .venue-short { display: none; }
+  > h2 { display: block; width: fit-content; }
+  > ul > li { margin-bottom: 1.25rem; }
 }
 
-.pub-type-badge {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 20px;
-  border: none;
-  width: auto;
-  cursor: default;
-}
+.pi > img, .pi > a > img, .members img { width: 160px; }
 
-.bib-btn {
-  font-size: 0.75rem !important;
-  padding: 2px 8px !important;
-  margin-bottom: 3px !important;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
+.theme > img { width: 400px; }
 
-.bib-panel {
-  background-color: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin-top: 8px;
-  margin-bottom: 12px;
-
-  pre {
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--text-primary);
-  }
-}
+// Project pages set their own spacing
+main.project { padding: 28px 0 0; }
 
 
-// ─── Mobile ──────────────────────────────────────────────────────────────────
+// ─── Papers ──────────────────────────────────────────────────────────────────
+
+.venue-short { display: none; }
 
 @media (max-width: 767px) {
-  .navbar-nav {
-    padding-top: 8px;
-    padding-bottom: 4px;
-  }
-
-  .nav-link {
-    padding: 10px 12px;
-
-    &::after { display: none; }
-  }
-
-  .container-fluid {
-    padding-inline: 16px;
-  }
-
-  .jumbotron {
-    padding: 18px 18px 12px;
-    margin-top: 14px;
-    margin-bottom: 14px;
-  }
-
-  .research-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .research-body {
-    padding: 18px 18px 14px;
-  }
-
-  .pub-entry {
-    font-size: 0.9rem;
-    line-height: 1.45;
-
-    .venue-full { display: none; }
-    .venue-short { display: inline; }
-  }
+  .venue-full { display: none; }
+  .venue-short { display: inline; }
 }
 
 
-// ─── Print ───────────────────────────────────────────────────────────────────
+// ─── Accessibility ───────────────────────────────────────────────────────────
 
-@media print {
-  .navbar, .skip-to-content, #footer {
-    display: none !important;
-  }
+.skip-to-content {
+  position: absolute;
+  top: -48px;
+  left: 0;
+  padding: 10px 16px;
+  background: var(--gold);
+  color: #1c1e1f;
 
-  .jumbotron {
-    page-break-inside: avoid;
-    border: 1px solid #ccc;
-    box-shadow: none;
-  }
-
-  a[href^="http"]:after {
-    content: " (" attr(href) ")";
-    font-size: 0.8em;
-    color: #666;
-  }
-
-  body {
-    color: #000;
-    background: #fff;
-  }
+  &:focus { top: 0; }
 }

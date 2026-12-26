@@ -4,29 +4,17 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 {% endif %}
-
-<nav class="navbar sticky-top">
-    <div class="container-fluid">
-    <a class="navbar-brand" href="{{ '/' | relative_url }}">
-        <img src="{{ '/images/logopic/voila_logo.png' | relative_url }}" class="navbar-logo" alt="VOILA Lab">
-    </a>
-    <button class="navbar-toggler" type="button" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-            {% for item in site.data.navigation.navbar %}
-                {%- assign active = false -%}
-                {%- if item.url == '/' -%}
-                    {%- if page.url == '/' -%}{%- assign active = true -%}{%- endif -%}
-                {%- elsif page.url contains item.url -%}
-                    {%- assign active = true -%}
-                {%- endif %}
-                <li class="nav-item">
-                    <a class="nav-link{% if active %} nav-active{% endif %}" href="{{ item.url | relative_url }}"><b>{{ item.label }}</b></a>
-                </li>
-            {% endfor %}
-        </ul>
-    </div>
-    </div>
+<header>
+<a href="{{ '/' | relative_url }}"><img src="{{ '/images/logopic/voila_logo.png' | relative_url }}" alt="VOILA Lab"></a>
+<nav aria-label="Main">
+<ul>
+{% for item in site.data.navigation.navbar %}
+{%- assign current = false -%}
+{%- if item.url == page.url -%}{%- assign current = true -%}
+{%- elsif item.url != '/' and page.url contains item.url -%}{%- assign current = true -%}
+{%- endif -%}
+<li><a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+{% endfor %}
+</ul>
 </nav>
+</header>

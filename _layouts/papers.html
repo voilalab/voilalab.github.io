@@ -1,0 +1,22 @@
+---
+layout: page
+---
+{%- comment -%} assets/papers-filter.js uses the data- attributes and the two papers-filter IDs. {%- endcomment -%}
+{{ content }}
+<p id="papers-filter-note" hidden></p>
+{% assign years = site.data.publications | group_by: "year" %}
+{% for year in years %}
+<section data-paper-year>
+<h2>{{ year.name }}</h2>
+<ul>
+{% for paper in year.items %}
+<li id="{{ paper.key }}" data-paper-themes="{{ paper.themes | join: ' ' }}">{% include paper-entry.html paper=paper %}</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+
+<script type="application/json" id="papers-filter-themes">
+{ {%- for theme in site.data.research.themes %}{{ theme.slug | jsonify }}: {{ theme.title | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor -%} }
+</script>
+<script src="{{ '/assets/papers-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
