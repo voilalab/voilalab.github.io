@@ -4,7 +4,7 @@ heading: "Prospective Lab Members"
 intro: "Thanks for your interest in working with me! Please read this page before contacting me."
 layout: prospective
 sitemap: true
-permalink: /prospective
+permalink: /prospective/
 ---
 
 Below I describe some of the attributes I look for in prospective students, and some of my philosophy on what makes for a great PhD and a great advisor-student relationship.
