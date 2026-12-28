@@ -1,6 +1,6 @@
 ---
 layout: default
 ---
-<div class="col-12">
-  {{ content }}
-</div>
+{%- assign heading = page.heading | default: page.title -%}
+<h1 id="{{ heading | slugify }}">{{ heading }}</h1>
+{{ content }}

@@ -1,6 +1,7 @@
 tags
 *tags
 _site/
+_previews/
 .jekyll-cache/
 */.jekyll-cache
 .sass-cache/

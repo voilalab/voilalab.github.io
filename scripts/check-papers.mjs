@@ -71,7 +71,7 @@ for (const entry of entries) {
     problems.push("missing `abstract` in assets/ref.bib");
   }
 
-  // 2. Paper URL (doi or url, matching _layouts/bibtemplate.html)
+  // 2. Paper URL (doi or url, matching _plugins/papers.rb)
   const doi = (entry.fields.doi ?? "").trim();
   const url = (entry.fields.url ?? "").trim();
   if (!doi && !url) {

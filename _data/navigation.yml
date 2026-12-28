@@ -13,7 +13,7 @@ navbar:
   - label: Teaching
     url: /teaching/
   - label: Prospective
-    url: /prospective
+    url: /prospective/
   - label: Docs
     url: https://docs.google.com/document/d/1tOEkFUuRrjNbbV6ZiNj0htRF0-wEbfPvPkauJ6V4-RU/edit?tab=t.0
 
@@ -28,4 +28,4 @@ footer:
     - label: Georgia Tech
   information:
     - label: Explore openings
-      url: /prospective
+      url: /prospective/

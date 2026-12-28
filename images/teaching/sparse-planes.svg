@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L80.00 80.15L97.97 68.89L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 72.84L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L97.97 8.60L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L125.65 46.05L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 12.54L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m0)">
+<path d="M80.00 50.00L52.32 42.69L70.30 31.43L97.97 38.74Z" />
+</g>
+<mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 72.84L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L97.97 8.60L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L125.65 46.05L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 12.54L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m1)">
+<path d="M80.00 50.00L80.00 80.15L97.97 68.89L97.97 38.74Z" />
+</g>
+<mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L80.00 19.85L97.97 8.60L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L125.65 46.05L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 12.54L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m2)">
+<path d="M80.00 50.00L52.32 42.69L52.32 72.84L80.00 80.15Z" />
+</g>
+<mask id="m3" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L107.68 57.31L125.65 46.05L97.97 38.74Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 12.54L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m3)">
+<path d="M80.00 50.00L80.00 19.85L97.97 8.60L97.97 38.74Z" />
+</g>
+<mask id="m4" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L52.32 42.69L52.32 12.54L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m4)">
+<path d="M80.00 50.00L107.68 57.31L125.65 46.05L97.97 38.74Z" />
+</g>
+<mask id="m5" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" fill="#000" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m5)">
+<path d="M80.00 50.00L52.32 42.69L52.32 12.54L80.00 19.85Z" />
+</g>
+<mask id="m6" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m6)">
+<path d="M80.00 50.00L107.68 57.31L107.68 87.46L80.00 80.15Z" />
+</g>
+<mask id="m7" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m7)">
+<path d="M80.00 50.00L52.32 42.69L34.35 53.95L62.03 61.26Z" />
+</g>
+<mask id="m8" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" fill="#000" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m8)">
+<path d="M80.00 50.00L80.00 80.15L62.03 91.40L62.03 61.26Z" />
+</g>
+<mask id="m9" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" fill="#000" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m9)">
+<path d="M80.00 50.00L107.68 57.31L107.68 27.16L80.00 19.85Z" />
+</g>
+<mask id="m10" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><rect width="160" height="100" fill="#fff" stroke="none"/><path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" fill="#000" stroke="none"/></mask>
+<g mask="url(#m10)">
+<path d="M80.00 50.00L80.00 19.85L62.03 31.11L62.03 61.26Z" />
+</g>
+<path d="M80.00 50.00L107.68 57.31L89.70 68.57L62.03 61.26Z" />
+</svg>

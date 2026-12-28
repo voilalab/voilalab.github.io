@@ -1,16 +1,55 @@
 # Courses on the teaching page, newest first.
+#
+# Fields: code, name, semesters, description, prerequisites, drawing, links
+# Only code, name and semesters are required. Links can be full URLs or paths on this site.
+
 - code: ECE 8803
   name: Foundations of Computational Imaging
   semesters:
     - Spring 2027
     - Fall 2025
+  # Shortened from the Spring 2027 syllabus
+  description: "This course will provide students with a mathematical and algorithmic toolbox to begin research in computational imaging, the art of recovering a signal (often an image or volume) from indirect and/or incomplete measurements. The lectures will include foundational tools from linear algebra, optimization, and signal processing as well as recent advances in machine learning and example applications in computer vision and biomedical imaging. In addition to traditional lectures, the course includes reading, presentation, and discussion of seminal and recent papers as well as a final project completed individually or in small teams."
+  prerequisites: "Basic familiarity with linear algebra, optimization, signal processing, and probability. Prior or concurrent coursework is recommended."
+  drawing: /images/teaching/sparse-planes.svg
+  links:
+    - label: Syllabus
+      url: https://syllabus.gatech.edu/sites/default/files/2026-11/foundations_of_comp_imaging_syllabus_0.pdf
+    - label: Homework 1 (Fall 2025)
+      url: https://sarafridov.github.io/assets/pdfs/hw1.pdf
 
 - code: ECE 7750
   name: Mathematical Foundations of Machine Learning
   semesters:
     - Fall 2026
+  # Shortened from the Fall 2026 syllabus and course info
+  description: "A mathematical background for first-year PhD students in two pillars of modern machine learning: linear algebra and applied probability. Covers linear representations, least squares, and estimation and prediction. Cross-listed as CS, CSE, and ISYE 7750."
+  prerequisites: "None formally. Students should have seen basic linear algebra, probability, and programming; a proof-based undergraduate course helps."
+  drawing: /images/teaching/kernels.svg
+  links:
+    - label: Syllabus
+      url: https://sarafridov.github.io/assets/pdfs/MFML/official_syllabus.pdf
+    - label: Course info
+      url: https://sarafridov.github.io/assets/pdfs/MFML/mfml-info-f26.pdf
+    - label: Linear algebra review
+      url: https://sarafridov.github.io/assets/pdfs/MFML/la-primer.pdf
+    - label: Probability review
+      url: https://sarafridov.github.io/assets/pdfs/MFML/probability_review.pdf
+    - label: Lecture 1
+      url: https://sarafridov.github.io/assets/pdfs/MFML/Lecture1.pdf
+    - label: Lecture 2
+      url: https://sarafridov.github.io/assets/pdfs/MFML/Lecture2.pdf
+    - label: Homework 0
+      url: https://sarafridov.github.io/assets/pdfs/MFML/hw0-mfml-f26.pdf
 
 - code: ECE 2026
   name: Introduction to Signal Processing
   semesters:
     - Spring 2026
+  # From the ECE course page, which has the exact prerequisites
+  description: "Introduction to discrete-time signal processing and linear systems: sampling theorem, filtering, frequency response, discrete Fourier transform, and Z-transform. The laboratory emphasizes computer-based signal processing."
+  prerequisites: "Integral calculus (MATH 1552), linear algebra (such as MATH 1553 or 1554), and introductory programming (CS 1301 or 1371)."
+  drawing: /images/teaching/aliasing.svg
+  links:
+    - label: Course info
+      url: https://ece.gatech.edu/courses/ece2026

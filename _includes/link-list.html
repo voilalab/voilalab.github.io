@@ -1,0 +1,13 @@
+<ul>
+{% for link in include.links %}
+<li>
+{%- if link.url contains '://' -%}
+<a href="{{ link.url }}"{% if include.of %} aria-label="{{ link.label }}, {{ include.of }}"{% endif %}>{{ link.label }}</a>
+{%- elsif link.url -%}
+<a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+{%- else -%}
+{{ link.label }}
+{%- endif -%}
+</li>
+{% endfor %}
+</ul>

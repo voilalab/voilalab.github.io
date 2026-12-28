@@ -1,0 +1,10 @@
+{%- comment -%} Profile links for the PI or a member; missing ones are skipped. {%- endcomment -%}
+{%- assign p = include.person -%}
+<ul class="links">
+{% if p.email %}<li><a href="mailto:{{ p.email }}" aria-label="Email {{ p.name }}">Email</a></li>{% endif %}
+{% if p.website %}<li><a href="{{ p.website }}" aria-label="{{ p.name }}'s website">Website</a></li>{% endif %}
+{% if p.cv %}<li><a href="{{ p.cv | relative_url }}" aria-label="{{ p.name }}'s CV">CV</a></li>{% endif %}
+{% if p.scholar %}<li><a href="{{ p.scholar }}" aria-label="{{ p.name }}'s Google Scholar profile">Scholar</a></li>{% endif %}
+{% if p.github %}<li><a href="{{ p.github }}" aria-label="{{ p.name }}'s GitHub profile">GitHub</a></li>{% endif %}
+{% if p.linkedin %}<li><a href="{{ p.linkedin }}" aria-label="{{ p.name }}'s LinkedIn profile">LinkedIn</a></li>{% endif %}
+</ul>

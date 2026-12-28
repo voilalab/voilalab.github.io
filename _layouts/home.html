@@ -1,0 +1,39 @@
+---
+layout: page
+---
+{%- assign pi = site.data.team.pi -%}
+{%- assign openings = site.data.openings -%}
+<div class="home">
+<div class="intro">
+{{ content }}
+{% include areas.html %}
+</div>
+
+<section class="pi">
+<a href="{{ '/team/' | relative_url }}"><img src="{{ '/images/teampic/' | append: pi.photo | relative_url }}" alt="Photo of {{ pi.name }}"></a>
+<div>
+<h2>{{ pi.name }}</h2>
+<p>{{ pi.role }}<br>{{ pi.affiliations_short | join: "<br>" }}</p>
+{% include person-links.html person=pi %}
+</div>
+</section>
+
+<section class="openings">
+<h2>{{ openings.home.heading }}</h2>
+<div>
+{{ openings.home.before | rich_text }}
+{{ openings.text | rich_text }}
+{{ openings.home.after | rich_text }}
+</div>
+</section>
+
+<section class="news">
+<h2 id="news">News</h2>
+<ul>
+{% for article in site.data.news limit: 10 %}
+<li>{% include news-item.html article=article %}</li>
+{% endfor %}
+</ul>
+<p class="more"><a href="{{ '/news/' | relative_url }}">All news</a></p>
+</section>
+</div>

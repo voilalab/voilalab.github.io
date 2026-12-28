@@ -1,0 +1,15 @@
+---
+layout: page
+---
+{{ content }}
+{%- assign years = site.data.news | group_by_exp: "article", "article.date | date: '%Y'" -%}
+{% for year in years %}
+<section class="news">
+<h2>{{ year.name }}</h2>
+<ul>
+{% for article in year.items %}
+<li id="news-{{ article | news_id }}">{% include news-item.html article=article %}</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}

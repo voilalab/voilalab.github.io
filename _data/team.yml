@@ -21,16 +21,15 @@ pi:
     - Georgia Tech
   email: sfk@gatech.edu
   website: https://sarafridov.github.io/
-  cv: assets/sara_cv.pdf
+  cv: https://sarafridov.github.io/assets/pdfs/CV.pdf
   scholar: https://scholar.google.com/citations?user=9xF7M6wAAAAJ&hl=en
   github: https://github.com/sarafridov
-  linkedin: https://www.linkedin.com/in/sara-fridovich-keil-3aa744160/
 
 # Fields: name, photo, role, notes, email, website, scholar, github, linkedin
 members:
   - name: Kent Gauen
     photo: kent.jpeg
-    role: ORISE Postdoc Fellow
+    role: ORISE Postdoctoral Fellow
     email: gauenk@gatech.edu
     linkedin: https://www.linkedin.com/in/gauenk
     github: https://github.com/gauenk
@@ -49,7 +48,7 @@ members:
   - name: Ben Burns
     photo: ben.jpeg
     role: PhD student
-    notes: NSF GRFP
+    notes: NSF Graduate Research Fellow
     email: bburns46@gatech.edu
     linkedin: https://www.linkedin.com/in/burns-benjamin/
     github: https://github.com/bburns-ds

@@ -66,6 +66,23 @@ bundle exec jekyll serve
 
 `npm run projects:import` with no `--local` goes back to the pinned versions.
 
+## Front-end options
+
+Several front ends can be tried side by side. They share all data and page text;
+each has its own copy of the layouts, includes and styles.
+
+```bash
+scripts/new-option.sh b    # copies the current front end to _variants/b/
+bundle exec jekyll serve --config _config.yml,_config.b.yml --port 4001
+```
+
+Use a different port for each one to compare them. Without `--config`, Jekyll builds
+the default front end, which is the one that gets deployed. Keep text, links and
+people in `_data/` and `_pages/`, never in a layout.
+
+To adopt an option, replace `_layouts/`, `_includes/` and `_sass/` with its folders, then
+delete `_variants/` and the option configs.
+
 ## Where things live
 
 | Want to change... | Edit |
@@ -77,16 +94,18 @@ bundle exec jekyll serve
 | Course list | `_data/teaching.yml` |
 | Research area card | `_data/research.yml`; thumbnail SVG in `images/research/` |
 | Home page copy | `_pages/home.md` |
-| Other top-level page | `_pages/{team,research,papers,teaching,prospective}.md` |
+| Text of another page | `_pages/{team,research,papers,teaching,prospective}.md` |
+| How a page is arranged | `_layouts/` (one per page) and `_includes/` |
 | Navbar and footer links | `_data/navigation.yml` |
 | Site styling | `_sass/site.scss` |
 | A project page | The paper's repository, `docs/`; pinned commit in `_data/projects.yml` |
-| Citation rendering style | `citation-style.csl` (CSL file) + `_config.yml` (`scholar.style:`) |
+| How a paper is displayed | `_includes/paper-entry.html`, `_includes/paper-authors.html` |
+| Paper fields, order, short venue names | `_plugins/papers.rb` |
 
 ## Common gotchas
 
 - **`bundle install` failing on native gems** (typically `nokogiri` or `sass-embedded`): run `bundle pristine` to rebuild compiled extensions.
-- **Bibliography entries silently disappearing**: jekyll-scholar dedupes by citation key — every entry in `ref.bib` needs a unique key.
+- **Duplicate papers or wrong links**: every entry in `ref.bib` needs a unique key. `npm run papers:check` reports duplicates.
 - **Images not appearing on Pages but fine locally**: Jekyll on GitHub is case-sensitive; double-check filenames.
 
 ## Repository layout
@@ -95,16 +114,15 @@ bundle exec jekyll serve
 _config.yml          site-wide config
 _data/               structured content (people, news, openings, navigation, ...)
 _includes/           partials used by layouts
-_layouts/            page templates
-_pages/              top-level pages (home, team, research, papers, ...)
-_plugins/            Ruby plugins (paper_order.rb, research_papers.rb, venue.rb)
+_layouts/            page templates, one per page (home, team, papers, ...)
+_pages/              the text of each top-level page
+_plugins/            papers.rb builds the paper list, text.rb renders Markdown from _data/
 _projects/           generated project pages (gitignored; see PROJECT_PAGES.md)
 scripts/             project page importer, update checker, and paper checks
 _sass/site.scss      stylesheet
 assets/              ref.bib, main.scss, downloadable PDFs
 images/              teampic/, research/, logopic/
 .github/workflows/   GitHub Actions (deploy, paper checks, update checks)
-citation-style.csl   citation style
 ```
 
 ## Template 

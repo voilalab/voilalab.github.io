@@ -1,0 +1,11 @@
+{%- comment -%}
+"A*, B*, and C": the first `equal` authors get an asterisk. Each name is a span so that
+lines break between names, never inside one.
+{%- endcomment -%}
+{%- assign paper = include.paper -%}
+{%- for author in paper.authors -%}
+{%- unless forloop.first -%}{{ " " }}{%- endunless -%}
+<span class="name">{% if forloop.last and forloop.first == false %}and {% endif %}{{ author | escape -}}
+{%- if paper.equal and forloop.index <= paper.equal -%}<span class="equal-contrib" title="Equal contribution">*</span>{%- endif -%}
+{%- if paper.authors.size > 2 and forloop.last == false -%},{%- endif -%}</span>
+{%- endfor -%}

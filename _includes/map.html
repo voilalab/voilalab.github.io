@@ -1,0 +1,26 @@
+{%- comment -%}
+Every paper as a stop: one line per research area, then the rest. A year is as wide as
+its busiest line needs, so stops keep clear of each other on phones.
+{%- endcomment -%}
+{%- assign last = site.data.publications | map: "year" | sort | last -%}
+{%- capture columns -%}
+{%- for y in (site.data.research.map_since..last) -%}
+{%- assign papers = site.data.publications | where: "year", y -%}
+{%- assign most = 1.5 -%}
+{%- for theme in site.data.research.themes -%}
+{%- assign count = papers | where_exp: "p", "p.themes contains theme.slug" | size -%}
+{%- assign most = most | at_least: count -%}
+{%- endfor %} {{ most }}fr
+{%- endfor -%}
+{%- endcapture -%}
+<div class="map">
+{% for theme in site.data.research.themes %}
+<strong>{{ theme.title }}</strong>
+<div class="t-{{ theme.slug }}">{% include track.html slug=theme.slug columns=columns %}</div>
+{% endfor %}
+<span>Other work</span>
+<div>{% include track.html columns=columns %}</div>
+<span></span>
+{% include track.html years=true columns=columns %}
+</div>
+<script src="{{ '/assets/map-labels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

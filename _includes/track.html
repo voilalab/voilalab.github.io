@@ -1,0 +1,23 @@
+{%- comment -%}
+One line of the map: a stop for every paper in the area `include.slug`. Without a slug,
+the papers that have no area or are also tagged `other`. `include.years` prints the year
+labels instead. All lines share `include.columns`, the year widths from map.html. Stops
+run oldest to newest; papers with the same date go by title, as on /papers/.
+{%- endcomment -%}
+{%- assign first = site.data.research.map_since -%}
+{%- assign last = site.data.publications | map: "year" | sort | last -%}
+<div class="{% if include.years %}years{% else %}track{% endif %}" style="grid-template-columns:{{ include.columns }}"{% if include.years %} aria-hidden="true"{% endif %}>
+{% for y in (first..last) %}
+<span>
+{%- if include.years -%}{{ y }}{%- else -%}
+{%- assign dates = site.data.publications | where: "year", y | group_by_exp: "p", "p.month | append: '-' | append: p.day" | reverse -%}
+{%- for date in dates -%}{%- for paper in date.items -%}
+{%- assign here = false -%}
+{%- if include.slug -%}{%- if paper.themes contains include.slug -%}{%- assign here = true -%}{%- endif -%}
+{%- elsif paper.themes == nil or paper.themes.size == 0 or paper.themes contains "other" -%}{%- assign here = true -%}{%- endif -%}
+{%- if here %}<a class="stop" href="{{ '/papers/' | relative_url }}#{{ paper.key }}" aria-label="{{ paper.title | escape }}, {{ y }}" data-name="{{ paper.short | default: paper.title | escape }}"></a>{% endif -%}
+{%- endfor -%}{%- endfor -%}
+{%- endif -%}
+</span>
+{% endfor %}
+</div>

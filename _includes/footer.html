@@ -1,66 +1,12 @@
-<section id="footer">
-<div class="container-footer">
-  <div class="panel-footer">
-	  <div class="row">
-		<div class="col-sm-4">
-		    <h5>About</h5>
-            <p>{% include footer-links.html links=site.data.navigation.footer.about %}</p>
-		</div>
-
-		<div class="col-sm-4">
-		    <h5>Information</h5>
-            <p>{% include footer-links.html links=site.data.navigation.footer.information %}</p>
-		</div>
-	  </div>
-
-      <p class="footer-copyright">Last updated on {{ "now" | date: "%b %d, %Y" }}<br/>
-      &copy; 2026&ndash;{{ "now" | date: "%Y" }} VOILA Lab @ GT</p>
-  </div>
-</div>
+<footer id="footer">
+<section>
+<h2>About</h2>
+{% include link-list.html links=site.data.navigation.footer.about %}
 </section>
-
-<button id="scroll-top-btn" class="scroll-top-btn" aria-label="Back to top">
-  <i class="fas fa-chevron-up"></i>
-</button>
-
-<script>
-// ── Mobile navbar toggle ───────────────────────────────────────────────────
-(function() {
-  var btn = document.querySelector('.navbar-toggler');
-  var nav = document.getElementById('navbarSupportedContent');
-  if (!btn || !nav) return;
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('show');
-    btn.setAttribute('aria-expanded', String(open));
-  });
-})();
-
-// ── Scroll-to-top ──────────────────────────────────────────────────────────
-(function() {
-  var btn = document.getElementById('scroll-top-btn');
-  if (!btn) return;
-  btn.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  window.addEventListener('scroll', function() {
-    btn.classList.toggle('visible', window.scrollY > 500);
-  }, { passive: true });
-})();
-
-// ── Jumbotron entrance animations ──────────────────────────────────────────
-(function() {
-  if (!('IntersectionObserver' in window)) return;
-  var cards = document.querySelectorAll('.jumbotron');
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('anim-done');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
-  cards.forEach(function(el) {
-    observer.observe(el);
-  });
-})();
-</script>
+<section>
+<h2>Information</h2>
+{% include link-list.html links=site.data.navigation.footer.information %}
+</section>
+<p>Last updated on {{ "now" | date: "%b %d, %Y" }}<br>
+&copy; 2026&ndash;{{ "now" | date: "%Y" | at_least: 2027 }} VOILA Lab @ GT</p>
+</footer>

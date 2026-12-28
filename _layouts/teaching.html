@@ -1,0 +1,12 @@
+---
+layout: page
+---
+{{ content }}
+{% for course in site.data.teaching %}
+<section class="course">
+{% if course.drawing %}<div class="art" aria-hidden="true" style="--art: url({{ course.drawing | relative_url }})"></div>{% endif %}
+<div>
+{% include course.html course=course %}
+</div>
+</section>
+{% endfor %}

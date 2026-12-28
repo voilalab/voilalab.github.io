@@ -1,6 +1,6 @@
 # Per-paper metadata, keyed by bib citation key (entry.key). All fields optional.
-# Keys must match ref.bib exactly. Used by the papers page (_layouts/bibtemplate.html)
-# and the research page (_pages/research.md, via _plugins/research_papers.rb).
+# Keys must match ref.bib exactly. _plugins/papers.rb combines this file with ref.bib
+# for the papers and research pages.
 #
 # Papers page:
 #   code:     GitHub repo URL -> renders a CODE button, or `None` if no public code exists
@@ -10,6 +10,8 @@
 # Research page:
 #   themes:   research.yml theme slugs this paper belongs to. Tagged papers count
 #             towards the theme's "all N papers" link and filter on the papers page.
+#             Papers without themes go under "Other work" on the research map; add
+#             `other` to list a paper there as well as under its themes.
 #   featured: true -> always shown on its themes' cards (major work). Other tagged
 #             papers are shown only while recent; see `selection` in research.yml.
 #   short:    short name shown on the card (defaults to the bib title)
@@ -51,7 +53,7 @@ nguyen2026bounding:
 
 gauen2026boundary:
   code: https://github.com/gauenk/badapt
-  # themes:
+  themes: [3d-reconstruction, other]
   # short:
   # summary:
 
@@ -87,7 +89,7 @@ li2026sparse:
 hong2026polymerge:
   code: https://github.com/trustworthyrobotics/PolyMerge
   project: https://athlon76.github.io/PolyMerge-website/
-  # themes:
+  themes: [3d-reconstruction]
   short: PolyMerge
   # summary:
 
@@ -191,7 +193,7 @@ fridovich-keil2023kplanes:
 
 fridovich-keil2023photorealistic:
   code: None
-  # themes:
+  themes: [3d-reconstruction, medical-imaging]
   # short:
   # summary:
 
@@ -264,13 +266,13 @@ tancik2020fourier:
 roelofs2019metaanalysis:
   code: None
   equal: 2
-  # themes:
+  themes: [foundational-ml, ood]
   # short:
   # summary:
 
 fridovich-keil2019choosing:
   code: None
-  # themes:
+  themes: [foundational-ml]
   # short:
   # summary:
 

@@ -1,0 +1,7 @@
+{%- assign p = include.paper -%}
+{%- assign name = p.short | default: p.title | escape -%}
+<ul class="links">
+{% if p.project %}<li><a href="{{ p.project }}" aria-label="Project page for {{ name }}">Project</a></li>{% endif %}
+{% if p.paper_url %}<li><a href="{{ p.paper_url }}" aria-label="Paper: {{ name }}">Paper</a></li>{% endif %}
+{% if p.code %}<li><a href="{{ p.code }}" aria-label="Code for {{ name }}">Code</a></li>{% endif %}
+</ul>
