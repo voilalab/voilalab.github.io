@@ -16,7 +16,11 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: pretty; }
 p { margin: 0 0 .75em; }
 img { max-width: 100%; height: auto; vertical-align: middle; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+// Monospace letters are wider than the text around them, so they are set a little smaller
+:where(#main-content:not(.project)) :is(pre, :not(pre) > code) { font-family: "JetBrains Mono", monospace; font-size: .85em; }
+:where(#main-content:not(.project)) pre code { font: inherit; }
+:where(#main-content:not(.project)) :not(pre) > code { padding: .12em .35em; background: #f1f1f5; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 summary { cursor: pointer; }
 figure { margin: 0 0 2rem; }
 figcaption { margin-top: .5rem; text-align: center; }
@@ -267,7 +271,8 @@ $stop: 1.15rem;
   h2 + h3 { margin-top: 0; }
   li > ul { margin-top: .6rem; }
   #markdown-toc { columns: 18rem; > li { break-inside: avoid; } ul { margin-top: .2rem; font-size: .9375rem; } ul li { margin-bottom: .2rem; } }
-  table { max-width: 46rem; margin-bottom: .75em; }
+  table { max-width: 46rem; margin-bottom: .75em; overflow-wrap: break-word; }
+  pre { max-width: 46rem; margin: .5rem 0 .75rem; padding: .75rem 1rem; background: #f1f1f5; }
   .source { font-size: .9375rem; color: $soft; }
 }
 

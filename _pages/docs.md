@@ -172,12 +172,16 @@ If you need to launch some piece of code many times with different arguments, yo
 - To switch between tmux windows, use the command `Ctrl+b s`, then use the arrow keys to preview your different tmux windows and `enter` to switch to the one you want
 - One annoying thing about tmux is that by default, you can’t scroll inside a tmux window. You can enable scrolling by editing the tmux config file as follows:
   - open the config file to edit, e.g. with `vim ~/.tmux.conf`
-  - Paste these lines into the config file:  
-    `set -g mouse on`  
-    `set-option -g status-keys vi`  
-    `set-window-option -g mode-keys vi`  
-    `bind-key -T copy-mode-vi WheelUpPane send-keys -X scroll-up`  
-    `bind-key -T copy-mode-vi WheelDownPane send-keys -X scroll-down`  
+  - Paste these lines into the config file:
+
+    ```
+    set -g mouse on
+    set-option -g status-keys vi
+    set-window-option -g mode-keys vi
+    bind-key -T copy-mode-vi WheelUpPane send-keys -X scroll-up
+    bind-key -T copy-mode-vi WheelDownPane send-keys -X scroll-down
+    ```
+
   - Save and close the config file and then relaunch tmux by running this command in the terminal: `tmux source-file ~/.tmux.conf`
 - The other annoying thing about tmux is that you can’t copy and paste text from a tmux window the same way you would from a regular terminal. Instead, you can copy text by highlighting it with the mouse and then pressing the `shift` key. Then you can paste it as normal.
 
