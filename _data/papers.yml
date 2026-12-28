@@ -53,7 +53,7 @@ nguyen2026bounding:
 
 gauen2026boundary:
   code: https://github.com/gauenk/badapt
-  themes: [3d-reconstruction, other]
+  themes: [other]
   # short:
   # summary:
 
@@ -242,7 +242,7 @@ fridovich-keil2022models:
 
 fridovich-keil2022approximately:
   code: https://github.com/modestyachts/AELS
-  # themes:
+  themes: [foundational-ml]
   # short:
   # summary:
 
@@ -257,7 +257,7 @@ shankar2020neural:
 tancik2020fourier:
   code: https://github.com/tancik/fourier-feature-networks
   equal: 3
-  themes: [foundational-ml]
+  themes: [3d-reconstruction, foundational-ml]
   # short:
   # summary:
 
@@ -280,6 +280,6 @@ fridovich-keil2019choosing:
 
 fridovich-keil2018contact:
   code: https://github.com/sarafridov/FingertipVideo
-  # themes:
+  themes: [medical-imaging]
   # short:
   # summary:
