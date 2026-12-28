@@ -23,23 +23,6 @@ collections:
 kramdown:
   parse_block_html: true # enables Markdown syntax inside block HTML tags
 
-plugins:
-  - jekyll-scholar
-
-scholar:
-  style: citation-style
-  locale: en
-
-  source: assets/
-  bibliography: ref.bib
-  bibliography_template: bibtemplate
-  # Papers are sorted by _plugins/paper_order.rb, not by sort_by/order here.
-
-  replace_strings: true
-  join_strings: true
-
-  query: "@*"
-
 exclude:
   - Gemfile
   - Gemfile.lock

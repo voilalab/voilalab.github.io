@@ -81,12 +81,13 @@ bundle exec jekyll serve
 | Navbar and footer links | `_data/navigation.yml` |
 | Site styling | `_sass/site.scss` |
 | A project page | The paper's repository, `docs/`; pinned commit in `_data/projects.yml` |
-| Citation rendering style | `citation-style.csl` (CSL file) + `_config.yml` (`scholar.style:`) |
+| How a paper is displayed | `_includes/paper-entry.html`, `_includes/paper-authors.html` |
+| Paper fields, order, short venue names | `_plugins/papers.rb` |
 
 ## Common gotchas
 
 - **`bundle install` failing on native gems** (typically `nokogiri` or `sass-embedded`): run `bundle pristine` to rebuild compiled extensions.
-- **Bibliography entries silently disappearing**: jekyll-scholar dedupes by citation key — every entry in `ref.bib` needs a unique key.
+- **Duplicate papers or wrong links**: every entry in `ref.bib` needs a unique key. `npm run papers:check` reports duplicates.
 - **Images not appearing on Pages but fine locally**: Jekyll on GitHub is case-sensitive; double-check filenames.
 
 ## Repository layout
@@ -97,14 +98,13 @@ _data/               structured content (people, news, openings, navigation, ...
 _includes/           partials used by layouts
 _layouts/            page templates
 _pages/              top-level pages (home, team, research, papers, ...)
-_plugins/            Ruby plugins (paper_order.rb, research_papers.rb, venue.rb)
+_plugins/            papers.rb, which builds the paper list from ref.bib and papers.yml
 _projects/           generated project pages (gitignored; see PROJECT_PAGES.md)
 scripts/             project page importer, update checker, and paper checks
 _sass/site.scss      stylesheet
 assets/              ref.bib, main.scss, downloadable PDFs
 images/              teampic/, research/, logopic/
 .github/workflows/   GitHub Actions (deploy, paper checks, update checks)
-citation-style.csl   citation style
 ```
 
 ## Template 
