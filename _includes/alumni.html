@@ -4,7 +4,7 @@
 <h2 id="{{ include.heading | slugify }}">{{ include.heading }}</h2>
 <ul>
 {% for p in include.people %}
-<li>{% if p.website %}<a href="{{ p.website }}" target="_blank" rel="noopener noreferrer">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}. {{ p.years }}{% if p.now %}, now {{ p.now }}{% endif %}{% if p.dissertation %}<br>Dissertation: {{ p.dissertation }}{% endif %}</li>
+<li>{% if p.website %}<a href="{{ p.website }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}. {{ p.years }}{% if p.now %}, now {{ p.now }}{% endif %}{% if p.dissertation %}<br>Dissertation: {{ p.dissertation }}{% endif %}</li>
 {% endfor %}
 </ul>
 </section>

@@ -8,7 +8,7 @@ module SiteText
       if url.start_with?('/')
         %(<a href="#{relative_url(url)}")
       elsif url.start_with?('http')
-        %(<a href="#{url}" target="_blank" rel="noopener noreferrer")
+        %(<a href="#{url}")
       else
         %(<a href="#{url}")
       end
