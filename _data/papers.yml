@@ -110,7 +110,7 @@ fridovich-keil2026gradient:
 burns2026when:
   code: https://github.com/voilalab/diagnosing-posterior-sampling
   themes: [generative-priors]
-  short: When Do Posterior Samplers Fail?
+  short: When, Why, and How Do Posterior Samplers Fail?
   summary: A finite-sample lens on how likelihood approximations in diffusion posterior samplers lead to wrong posteriors.
   featured: true
 
