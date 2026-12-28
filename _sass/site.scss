@@ -16,7 +16,9 @@ body { margin: 0; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: pretty; }
 p { margin: 0 0 .75em; }
 img { max-width: 100%; height: auto; vertical-align: middle; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+// Monospace letters are wider than the text around them, so they are set a little smaller
+:where(#main-content:not(.project)) :is(code, pre) { font-family: "JetBrains Mono", monospace; font-size: .85em; }
 summary { cursor: pointer; }
 figure { margin: 0 0 2rem; }
 figcaption { margin-top: .5rem; text-align: center; }
