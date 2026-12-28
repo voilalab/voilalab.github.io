@@ -1,4 +1,5 @@
 # Newest first. Dates are YYYY-MM-DD. Headlines are Markdown: [link text](https://...).
+# For pages on this site, use the path: [CARE-INR](/CARE-INR/).
 
 - date: 2026-12-24
   headline: "Code and reconstruction examples for [CARE-INR](/CARE-INR/) are now available."
@@ -31,10 +32,10 @@
   headline: "Sara will be giving a [two-part talk](https://icerm.brown.edu/video_archive/4771) in the [Mathematics of 3D Reconstruction workshop](https://icerm.brown.edu/program/topical_workshop/tw-26-m3d) at ICERM on both [rate-distortion for compressive signal parameterizations](https://arxiv.org/abs/2606.00126) and [a finite-sample lens on when, why, and how diffusion posterior samplers fail](https://arxiv.org/abs/2605.30330)."
 
 - date: 2026-06-17
-  headline: "Our paper [3D Field of Junctions: A Noise-Robust, Training-Free Structural Prior for Volumetric Inverse Problems](https://voilalab.github.io/3D-Field-of-Junctions/), joint with Prof. Justin Romberg, has been accepted to ECCV. Congrats Namhoon and Narges!"
+  headline: "Our paper [3D Field of Junctions: A Noise-Robust, Training-Free Structural Prior for Volumetric Inverse Problems](/3D-Field-of-Junctions/), joint with Prof. Justin Romberg, has been accepted to ECCV. Congrats Namhoon and Narges!"
 
 - date: 2026-06-09
-  headline: "[New website](https://voilalab.github.io) is up!"
+  headline: "[New website](/) is up!"
 
 - date: 2026-06-03
   headline: "Our group will be presenting two papers this week at CVPR: [KLIP (main track)](https://cvpr.thecvf.com/virtual/2026/poster/37660) and [3D Field of Junctions (workshop)](https://vision-workshop-26.github.io/cvpr-2026/). Sara will also be giving talks in the [Computational Cameras and Displays](https://alumni.media.mit.edu/~ayush/CCD/) and [4D World Models](https://ivl.cs.brown.edu/4dworldmodels/) workshops on [a finite-sample lens on when, why, and how diffusion posterior samplers fail](https://arxiv.org/abs/2605.30330) and [rate-distortion for compressive signal parameterizations](https://arxiv.org/abs/2606.00126) respectively."

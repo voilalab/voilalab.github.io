@@ -2,4 +2,7 @@
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
 
-@import "site";
+// Later layers win, whatever their selectors: the site's own styles, then a project page's
+// CSS (wrapped by scripts/import-projects.mjs), then the site's styles for project pages.
+@layer site, project, theme;
+@layer site { @import "site"; }

@@ -28,9 +28,10 @@ import YAML from "yaml";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_ROOT = path.join(ROOT, "_projects"); // the `projects` collection
 const WRAPPER = ".voila-project";
+const SITE_URL = YAML.parse(fs.readFileSync(path.join(ROOT, "_config.yml"), "utf8")).url;
 const MARKER = ".project-import"; // marks an output dir as generated
 // IDs the site's own layout uses; project copies are dropped to keep IDs unique.
-const SITE_IDS = ["main-content", "footer", "navbarSupportedContent", "scroll-top-btn"];
+const SITE_IDS = ["main-content", "footer"];
 
 function fail(message) {
   console.error(`Project import failed: ${message}`);
@@ -110,6 +111,8 @@ function scopeSelector(selector, bodyClasses) {
   return `${WRAPPER} ${sel}`;
 }
 
+// Scopes a stylesheet to the page content and puts it in the `project` cascade layer
+// (see assets/main.scss), so the site's theme can override it without !important.
 const keyframes = new Set(["keyframes", "-webkit-keyframes", "-moz-keyframes", "-o-keyframes"]);
 function scopeCss(css, from, bodyClasses) {
   const scope = {
@@ -121,11 +124,22 @@ function scopeCss(css, from, bodyClasses) {
       rule[WRAPPER] = true;
     },
   };
+  let root;
   try {
-    return postcss([scope]).process(css, { from }).css;
+    root = postcss([scope]).process(css, { from }).root;
   } catch (error) {
     fail(`could not parse CSS in ${from}: ${error.message}`);
   }
+  // These two only work at the top of a file, not inside a layer.
+  root.walkAtRules("charset", (rule) => rule.remove());
+  root.walkAtRules("import", (rule) => {
+    if (!/^(?:url\(\s*)?["']?(?:https?:)?\/\//i.test(rule.params)) {
+      fail(`${from} uses @import ${rule.params}; link that stylesheet from index.html instead`);
+    }
+    console.warn(`  ${from}: ignored @import ${rule.params} (external stylesheets are not loaded)`);
+    rule.remove();
+  });
+  return `@layer project {\n${root.toString()}\n}\n`;
 }
 
 // A reference the page makes to one of its own files, or null for external URLs.
@@ -209,6 +223,26 @@ function importProject(project, sourceDir) {
       $(el).removeAttr("id");
     });
   }
+
+  // Full links to this site become paths, so they also work in local previews.
+  $("body a[href]").each((_, el) => {
+    const href = $(el).attr("href");
+    if (href === SITE_URL || href.startsWith(`${SITE_URL}/`)) $(el).attr("href", href.slice(SITE_URL.length) || "/");
+  });
+
+  // The site's layout already has a <main>, and a page should only have one.
+  $("body main").each((_, el) => {
+    el.tagName = "div";
+  });
+
+  // Reported for the author to fix in their repository.
+  $("body img:not([alt])").each((_, el) => {
+    console.warn(`  ${where}: image has no alt text: ${$(el).attr("src")}`);
+  });
+  $("body canvas, body iframe, body video").each((_, el) => {
+    if ($(el).is('[aria-label], [aria-labelledby], [title], [aria-hidden="true"]')) return;
+    console.warn(`  ${where}: <${el.tagName}> has no label (add aria-label or title)`);
+  });
 
   const frontMatter = {
     layout: "project",

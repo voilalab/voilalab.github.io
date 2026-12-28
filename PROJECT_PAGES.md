@@ -24,9 +24,23 @@ images, data.
 - **Your own navbar, footer or skip link.** The site provides these. The import
   fails if it finds `nav.site-nav` or `footer.site-footer`.
 - **Inline `<script>` in `<head>`.** Put the code in a file, or in `<body>`.
-- **IDs the site already uses:** `main-content`, `footer`,
-  `navbarSupportedContent`, `scroll-top-btn`. The import drops them from your
-  page with a warning.
+- **IDs the site already uses:** `main-content` and `footer`. The import drops
+  them from your page with a warning.
+- **`@import` in stylesheets.** Link each stylesheet from `index.html` instead.
+  The import fails on local ones and ignores external ones.
+
+`<main>` is fine to use: the site has its own, so the import turns yours into a
+`<div>`. Style it with a class rather than a `main` selector.
+
+## Accessibility
+
+- **Describe every image** with `alt` text (`alt=""` if it is only decorative),
+  and give each `<canvas>`, `<iframe>` and `<video>` an `aria-label` or `title`.
+  The import warns about any that are missing.
+- **Keep text readable:** a contrast ratio of at least 4.5:1 for normal text and
+  3:1 for large text.
+- **Don't rely on color alone,** and avoid pairing red with green. Where colors
+  have to match a figure in the paper, add labels, markers or line styles.
 
 ## CSS
 
@@ -40,11 +54,11 @@ content:
   it. `body { background: … }` colours your content area, and `html`
   scroll settings have no effect.
 - **The site's own styles reach your content.** The site's base styles for
-  headings, paragraphs, links, buttons and tables apply unless you override
-  them. Check your page in a preview.
-- **Use the site's colour tokens** instead of redefining them: `--gold`,
-  `--gold-light`, `--gold-dim`, `--surface`, `--surface-raised`, `--border`,
-  `--text-primary`, `--text-muted`.
+  headings, paragraphs, links and tables apply unless you override them. Yours
+  win over them, whatever the selectors, because they are in a later cascade
+  layer (`site`, then `project`). A third layer, `theme`, is for the site's own
+  project page styles and wins over both. Check your page in a preview.
+- **Define your own colours.** The site doesn't provide any colour variables.
 - **The original files are kept.** The rewritten copy is served next to the
   original as `<name>.scoped.css`, so extra pages like `demo.html` keep using
   the unmodified file.
