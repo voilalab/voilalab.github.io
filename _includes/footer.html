@@ -4,12 +4,12 @@
 	  <div class="row">
 		<div class="col-sm-4">
 		    <h5>About</h5>
-            <p>{{ site.about }}</p>
+            <p>{% include footer-links.html links=site.data.navigation.footer.about %}</p>
 		</div>
 
 		<div class="col-sm-4">
 		    <h5>Information</h5>
-            <p>{{ site.information }}</p>
+            <p>{% include footer-links.html links=site.data.navigation.footer.information %}</p>
 		</div>
 	  </div>
 

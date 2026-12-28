@@ -1,0 +1,139 @@
+# Everyone on the team page. Photos live in images/teampic/; include the file
+# extension. No HTML needed. Optional fields can be left out.
+
+group_photo:
+  image: team-summer-2026.jpeg
+  width: 5313 # image size in pixels, so the page doesn't jump while it loads
+  height: 2463
+  alt: Group photo of VOILA Lab members
+  caption: "**L to R**: Al, Kent, Ben, Sungwon, Sara, Quang, Namhoon, Jihoon, Merve."
+
+pi:
+  name: Sara Fridovich-Keil
+  photo: sara.jpeg
+  role: Assistant Professor
+  title: Sutterfield Family Early Career Professor
+  affiliations: # team page
+    - School of Electrical and Computer Engineering
+    - Georgia Institute of Technology
+  affiliations_short: # home page
+    - ECE, Machine Learning
+    - Georgia Tech
+  email: sfk@gatech.edu
+  website: https://sarafridov.github.io/
+  cv: assets/sara_cv.pdf
+  scholar: https://scholar.google.com/citations?user=9xF7M6wAAAAJ&hl=en
+  github: https://github.com/sarafridov
+  linkedin: https://www.linkedin.com/in/sara-fridovich-keil-3aa744160/
+
+# Fields: name, photo, role, notes, email, website, scholar, github, linkedin
+members:
+  - name: Kent Gauen
+    photo: kent.jpeg
+    role: ORISE Postdoc Fellow
+    email: gauenk@gatech.edu
+    linkedin: https://www.linkedin.com/in/gauenk
+    github: https://github.com/gauenk
+    website: https://gauenk.github.io/
+    scholar: https://scholar.google.com/citations?user=CRbbyHMAAAAJ&hl=en
+
+  - name: Namhoon Kim
+    photo: namhoon.jpeg
+    role: PhD student
+    email: namhoon@gatech.edu
+    linkedin: https://www.linkedin.com/in/etoilekim
+    github: https://github.com/etoilekim
+    website: https://etoilekim.github.io/
+    scholar: https://scholar.google.com/citations?user=OXpGAvAAAAAJ&hl=en
+
+  - name: Ben Burns
+    photo: ben.jpeg
+    role: PhD student
+    notes: NSF GRFP
+    email: bburns46@gatech.edu
+    linkedin: https://www.linkedin.com/in/burns-benjamin/
+    github: https://github.com/bburns-ds
+    website: https://bburns.xyz
+    scholar: https://scholar.google.com/citations?hl=en&user=-lgOdYcAAAAJ
+
+  - name: Jihoon Hong
+    photo: jihoon.jpeg
+    role: PhD student
+    notes: co-advised w/ Glen Chou (SCP)
+    email: jhong392@gatech.edu
+    linkedin: https://www.linkedin.com/in/jihoon-hong-1b839b205/
+    github: https://github.com/athlon76
+    website: https://athlon76.github.io/
+    scholar: https://scholar.google.com/citations?user=MXyixOIAAAAJ&hl=en
+
+  - name: Alireza Kheirandish
+    photo: al.jpeg
+    role: PhD student
+    notes:
+    email: akheirandish3@gatech.edu
+    # linkedin:
+    github: https://github.com/KheirAli
+    website: https://kheirali.github.io/
+    scholar: https://scholar.google.com/citations?user=-9IKjn8AAAAJ&hl=en
+
+  - name: Quang Nguyen
+    photo: quang.jpeg
+    role: PhD student
+    email: qnguyen95@gatech.edu
+    linkedin: https://www.linkedin.com/in/quang-nguyenln/
+    github: https://github.com/quang-nguyenln
+    # website:
+    scholar: https://scholar.google.com/citations?user=6UOb7cQAAAAJ&hl=en
+
+  - name: Julia Nakhleh
+    photo: julia.jpeg
+    role: Visiting PhD student
+    notes: Advised by Robert Nowak (UW-Madison)
+    email: jnakhleh@wisc.edu
+    # linkedin:
+    github: https://github.com/julianakhleh
+    website: https://julianakhleh.github.io/
+    scholar: https://scholar.google.com/citations?user=nTPvqN8AAAAJ&hl=en
+
+  - name: Sungwon Jeong
+    photo: sungwon.jpeg
+    role: MS student
+    email: sjeong304@gatech.edu
+    linkedin: https://www.linkedin.com/in/sungwon-jeong/
+    github: https://github.com/sjeong304
+    # scholar:
+    # website:
+
+  - name: Merve Kocabaş
+    photo: buzz.jpeg
+    role: Visiting MS student
+    notes: Advised by Andreas Geiger (Tübingen)
+    email: merve.kocabas@student.uni-tuebingen.de
+    linkedin: https://tr.linkedin.com/in/merve-kocabaş-69b4b6249
+    github: https://github.com/mervekocabas
+    website: https://mervekocabas.github.io/
+    scholar: https://scholar.google.com/citations?hl=en&user=LyMbgOYAAAAJ
+
+  - name: Ayush Shah
+    photo: ayush.jpeg
+    role: Undergrad student
+    email: ashah884@gatech.edu
+    # linkedin:
+    # github:
+    # website:
+    # scholar:
+
+# Fields: name, website, years, now, dissertation (PhD only). Empty groups are hidden.
+alumni:
+  phd: []
+
+  ms:
+    - name: Sarvesh Sundaram
+      website: https://sarveshsundaram.vercel.app
+      years: 2025-26
+      now: SWE @ DoorDash
+
+    - name: Aditya Pandey
+      years: 2025-26
+
+  undergrad: []

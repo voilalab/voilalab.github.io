@@ -11,7 +11,9 @@ permalink: /prospective
 
 <p>Thanks for your interest in working with me! Please read this page before contacting me.</p>
 
-<p>In general, I plan to hire 1-2 PhD students per year, but that may fluctuate year to year. Below I describe some of the attributes I look for in prospective students, and some of my philosophy on what makes for a great PhD and a great advisor-student relationship.</p>
+{{ site.data.openings.text | markdownify }}
+
+<p>Below I describe some of the attributes I look for in prospective students, and some of my philosophy on what makes for a great PhD and a great advisor-student relationship.</p>
 </div>
 
 <div class="jumbotron">

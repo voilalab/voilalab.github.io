@@ -1,0 +1,31 @@
+# Links in the navbar and footer. Use a path (/team/) for this site's own pages and
+# a full URL for anything else. An entry with no url shows as plain text.
+
+navbar:
+  - label: Home
+    url: /
+  - label: Team
+    url: /team/
+  - label: Research
+    url: /research/
+  - label: Papers
+    url: /papers/
+  - label: Teaching
+    url: /teaching/
+  - label: Prospective
+    url: /prospective
+  - label: Docs
+    url: https://docs.google.com/document/d/1tOEkFUuRrjNbbV6ZiNj0htRF0-wEbfPvPkauJ6V4-RU/edit?tab=t.0
+
+footer:
+  about:
+    - label: Machine Learning Center
+      url: https://ml.gatech.edu/
+    - label: School of ECE
+      url: https://ece.gatech.edu/
+    - label: College of Engineering
+      url: https://coe.gatech.edu/
+    - label: Georgia Tech
+  information:
+    - label: Explore openings
+      url: /prospective

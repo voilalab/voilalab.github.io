@@ -1,0 +1,2 @@
+{%- assign m = include.member -%}
+{% if m.website %}<a href="{{ m.website }}" target="_blank" rel="noopener noreferrer">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}. <i>{{ m.years }}{% if m.now %}, now {{ m.now }}{% endif %}</i>{% if m.dissertation %}<br/><b>Dissertation:</b> {{ m.dissertation }}{% endif %}

@@ -1,44 +1,46 @@
-- date: December 24th, 2026
-  headline: "Code and reconstruction examples for <a href='/CARE-INR/'>CARE-INR</a> are now available."
+# Newest first. Dates are YYYY-MM-DD. Headlines are Markdown: [link text](https://...).
 
-- date: December 17th, 2026
-  headline: "Our papers <a href='https://openreview.net/forum?id=m9rZUsqldV' target='_blank' rel='noopener noreferrer'>PC-DAPS</a> and <a href='https://openreview.net/forum?id=fMRyuhfN4p' target='_blank' rel='noopener noreferrer'>SORD</a> were accepted to ICLR! Congrats Al, Ben, Kent, and Merve!"
+- date: 2026-12-24
+  headline: "Code and reconstruction examples for [CARE-INR](/CARE-INR/) are now available."
 
-- date: November 30th, 2026
-  headline: "New preprint on boundary adaptation for sparse segmentation refinement <a href='https://arxiv.org/abs/2612.00311' target='_blank' rel='noopener noreferrer'>is available on arXiv</a>"
+- date: 2026-12-17
+  headline: "Our papers [PC-DAPS](https://openreview.net/forum?id=m9rZUsqldV) and [SORD](https://openreview.net/forum?id=fMRyuhfN4p) were accepted to ICLR! Congrats Al, Ben, Kent, and Merve!"
 
-- date: November 26th, 2026
-  headline: "Sara will be giving a talk at the 2026-2027 Toronto Vision Seminar on <a href='https://www.fields.utoronto.ca/talks/Exposing-failure-modes-diffusion-posterior-samplers-and-mitigating-some-them' target='_blank' rel='noopener noreferrer'>exposing failure modes of diffusion posterior samplers, and mitigating some of them</a>."
+- date: 2026-11-30
+  headline: "New preprint on boundary adaptation for sparse segmentation refinement [is available on arXiv](https://arxiv.org/abs/2612.00311)"
 
-- date: October 27th, 2026
-  headline: "Sara will be giving two talks at Asilomar 2026 on <a href='https://cmsworkshops.com/Asilomar2026/view_paper.php?PaperNum=1093' target='_blank' rel='noopener noreferrer'>accurate, provable, and fast nonlinear tomographic reconstruction</a> and on <a href='https://cmsworkshops.com/Asilomar2026/view_paper.php?PaperNum=1095' target='_blank' rel='noopener noreferrer'>rate-distortion for compressive signal parameterizations</a>."
+- date: 2026-11-26
+  headline: "Sara will be giving a talk at the 2026-2027 Toronto Vision Seminar on [exposing failure modes of diffusion posterior samplers, and mitigating some of them](https://www.fields.utoronto.ca/talks/Exposing-failure-modes-diffusion-posterior-samplers-and-mitigating-some-them)."
 
-- date: October 22nd, 2026
-  headline: "New preprint on going beyond best-of-k evaluation for nonlinear inverse problems, joint with Andreas Geiger, <a href='https://arxiv.org/abs/2610.31592' target='_blank' rel='noopener noreferrer'>is available on arXiv</a>."
+- date: 2026-10-27
+  headline: "Sara will be giving two talks at Asilomar 2026 on [accurate, provable, and fast nonlinear tomographic reconstruction](https://cmsworkshops.com/Asilomar2026/view_paper.php?PaperNum=1093) and on [rate-distortion for compressive signal parameterizations](https://cmsworkshops.com/Asilomar2026/view_paper.php?PaperNum=1095)."
 
-- date: October 22nd, 2026
-  headline: "New preprint on a local out-of-distribution detection framework based on statistical typicality and superpixels, joint with Rohan Sanda, <a href='https://arxiv.org/abs/2610.31538' target='_blank' rel='noopener noreferrer'>is available on arXiv</a>."
+- date: 2026-10-22
+  headline: "New preprint on going beyond best-of-k evaluation for nonlinear inverse problems, joint with Andreas Geiger, [is available on arXiv](https://arxiv.org/abs/2610.31592)."
 
-- date: October 5th, 2026
-  headline: "Sara will be giving a <a href='https://sites.gatech.edu/gsd2026/talks/' target='_blank' rel='noopener noreferrer'>talk</a> at the <a href='https://sites.gatech.edu/gsd2026/' target='_blank' rel='noopener noreferrer'>2026 Georgia Statistics Day</a> on <a href='https://arxiv.org/abs/2605.30330' target='_blank' rel='noopener noreferrer'>a finite-sample lens on when, why, and how diffusion posterior samplers fail</a>."
+- date: 2026-10-22
+  headline: "New preprint on a local out-of-distribution detection framework based on statistical typicality and superpixels, joint with Rohan Sanda, [is available on arXiv](https://arxiv.org/abs/2610.31538)."
 
-- date: September 24th, 2026
-  headline: "Our paper <a href='https://arxiv.org/abs/2606.00126' target='_blank' rel='noopener noreferrer'>Bounding Global and Local Compression Error of Signal Parameterizations</a> has been accepted to NeurIPS. Congrats Quang!"
+- date: 2026-10-05
+  headline: "Sara will be giving a [talk](https://sites.gatech.edu/gsd2026/talks/) at the [2026 Georgia Statistics Day](https://sites.gatech.edu/gsd2026/) on [a finite-sample lens on when, why, and how diffusion posterior samplers fail](https://arxiv.org/abs/2605.30330)."
 
-- date: July 15th, 2026
-  headline: "Sara will be giving a <a href='https://icerm.brown.edu/video_archive/4771' target='_blank' rel='noopener noreferrer'>two-part talk</a> in the <a href='https://icerm.brown.edu/program/topical_workshop/tw-26-m3d' target='_blank' rel='noopener noreferrer'>Mathematics of 3D Reconstruction workshop</a> at ICERM on both <a href='https://arxiv.org/abs/2606.00126' target='_blank' rel='noopener noreferrer'>rate-distortion for compressive signal parameterizations</a> and <a href='https://arxiv.org/abs/2605.30330' target='_blank' rel='noopener noreferrer'>a finite-sample lens on when, why, and how diffusion posterior samplers fail</a>."
+- date: 2026-09-24
+  headline: "Our paper [Bounding Global and Local Compression Error of Signal Parameterizations](https://arxiv.org/abs/2606.00126) has been accepted to NeurIPS. Congrats Quang!"
 
-- date: June 17th, 2026
-  headline: "Our paper <a href='https://voilalab.github.io/3D-Field-of-Junctions/' target='_blank' rel='noopener noreferrer'>3D Field of Junctions: A Noise-Robust, Training-Free Structural Prior for Volumetric Inverse Problems</a>, joint with Prof. Justin Romberg, has been accepted to ECCV. Congrats Namhoon and Narges!"
+- date: 2026-07-15
+  headline: "Sara will be giving a [two-part talk](https://icerm.brown.edu/video_archive/4771) in the [Mathematics of 3D Reconstruction workshop](https://icerm.brown.edu/program/topical_workshop/tw-26-m3d) at ICERM on both [rate-distortion for compressive signal parameterizations](https://arxiv.org/abs/2606.00126) and [a finite-sample lens on when, why, and how diffusion posterior samplers fail](https://arxiv.org/abs/2605.30330)."
 
-- date: June 9th, 2026
-  headline: "<a href='https://voilalab.github.io' target='_self' rel='noopener noreferrer'>New website</a> is up!"
+- date: 2026-06-17
+  headline: "Our paper [3D Field of Junctions: A Noise-Robust, Training-Free Structural Prior for Volumetric Inverse Problems](https://voilalab.github.io/3D-Field-of-Junctions/), joint with Prof. Justin Romberg, has been accepted to ECCV. Congrats Namhoon and Narges!"
 
-- date: June 3rd, 2026
-  headline: "Our group will be presenting two papers this week at CVPR: <a href='https://cvpr.thecvf.com/virtual/2026/poster/37660' target='_blank' rel='noopener noreferrer'>KLIP (main track)</a> and <a href='https://vision-workshop-26.github.io/cvpr-2026/' target='_blank' rel='noopener noreferrer'>3D Field of Junctions (workshop)</a>. Sara will also be giving talks in the <a href='https://alumni.media.mit.edu/~ayush/CCD/' target='_blank' rel='noopener noreferrer'>Computational Cameras and Displays</a> and <a href='https://ivl.cs.brown.edu/4dworldmodels/' target='_blank' rel='noopener noreferrer'>4D World Models</a> workshops on <a href='https://arxiv.org/abs/2605.30330' target='_blank' rel='noopener noreferrer'>a finite-sample lens on when, why, and how diffusion posterior samplers fail</a> and <a href='https://arxiv.org/abs/2606.00126' target='_blank' rel='noopener noreferrer'>rate-distortion for compressive signal parameterizations</a> respectively."
+- date: 2026-06-09
+  headline: "[New website](https://voilalab.github.io) is up!"
 
-- date: May 28th, 2026
-  headline: "New preprint on predicting the reconstruction error of compressive signal parameterizations without access to ground truth <a href='https://arxiv.org/abs/2606.00126' target='_blank' rel='noopener noreferrer'>is available on arXiv</a>."
+- date: 2026-06-03
+  headline: "Our group will be presenting two papers this week at CVPR: [KLIP (main track)](https://cvpr.thecvf.com/virtual/2026/poster/37660) and [3D Field of Junctions (workshop)](https://vision-workshop-26.github.io/cvpr-2026/). Sara will also be giving talks in the [Computational Cameras and Displays](https://alumni.media.mit.edu/~ayush/CCD/) and [4D World Models](https://ivl.cs.brown.edu/4dworldmodels/) workshops on [a finite-sample lens on when, why, and how diffusion posterior samplers fail](https://arxiv.org/abs/2605.30330) and [rate-distortion for compressive signal parameterizations](https://arxiv.org/abs/2606.00126) respectively."
 
-- date: May 28th, 2026
-  headline:  "New preprint on understanding when, why, and how diffusion posterior samplers fail <a href='https://arxiv.org/abs/2605.30330' target='_blank' rel='noopener noreferrer'>is available on arXiv</a>."
+- date: 2026-05-28
+  headline: "New preprint on predicting the reconstruction error of compressive signal parameterizations without access to ground truth [is available on arXiv](https://arxiv.org/abs/2606.00126)."
+
+- date: 2026-05-28
+  headline: "New preprint on understanding when, why, and how diffusion posterior samplers fail [is available on arXiv](https://arxiv.org/abs/2605.30330)."
