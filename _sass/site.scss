@@ -1,11 +1,6 @@
 // The lab site. Each research area has a color that follows its papers around the site.
 // Sizes: 32 / 21 / 17 / 15 px, written in rem so phones can scale them.
 
-$ink: #1c1c22;
-$soft: #5f5f6b;
-$narrow: 880px; // from here down, the stacked layout: the navbar no longer fits beside the logo
-$phone: 600px; // from here down, a phone held upright: the stacked layout, scaled down
-
 *, *::before, *::after { box-sizing: border-box; }
 // Keep iPhones from enlarging text when held sideways
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
