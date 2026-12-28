@@ -1,0 +1,6 @@
+{%- comment -%} The key to the theme colors; each links to that area's papers. {%- endcomment -%}
+<ul class="areas">
+{% for theme in site.data.research.themes %}
+<li class="t-{{ theme.slug }}"><a href="{{ '/papers/' | relative_url }}?theme={{ theme.slug }}"><span class="swatch"></span>{{ theme.title }}</a></li>
+{% endfor %}
+</ul>

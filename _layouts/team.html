@@ -12,9 +12,11 @@ layout: page
 
 <section class="pi">
 <img src="{{ '/images/teampic/' | append: pi.photo | relative_url }}" alt="Photo of {{ pi.name }}">
+<div>
 <h2>{{ pi.name }}</h2>
 <p>{{ pi.title }}<br>{{ pi.affiliations | join: "<br>" }}</p>
 {% include person-links.html person=pi %}
+</div>
 </section>
 
 <section class="members">
@@ -23,9 +25,11 @@ layout: page
 {% for member in team.members %}
 <li>
 <img src="{{ '/images/teampic/' | append: member.photo | relative_url }}" alt="Photo of {{ member.name }}">
+<div>
 <h3>{{ member.name }}</h3>
 <p>{{ member.role }}{% if member.notes %}<br>{{ member.notes }}{% endif %}</p>
 {% include person-links.html person=member %}
+</div>
 </li>
 {% endfor %}
 </ul>
