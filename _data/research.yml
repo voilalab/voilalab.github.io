@@ -10,31 +10,40 @@ selection:
   max_per_theme: 4
   recent_years: 2
 
+# First year on the map on /research/. Raise it when the map gets crowded;
+# older papers stay on /papers/.
+map_since: 2019
+
 themes:
   - slug: 3d-reconstruction
     title: "3D reconstruction and representation"
     thumb: "/images/research/volumetric-render.svg"
     alt: "Volumetric grid"
+    description: "How should a computer store a 3D scene? We design representations, from sparse voxel grids to factored planes, that are fast to fit and compact, and we study how much detail each can keep." # DRAFT
 
   - slug: medical-imaging
     title: Medical imaging
     thumb: "/images/research/medical-imaging.svg"
-    alt: "Brain scan and Radon transform"
+    alt: "CT scanner"
+    description: "CT and MRI scanners measure the body indirectly, so the image has to be computed. We develop reconstruction algorithms for hard settings like low-dose CT and limited training data, and prove when they work." # DRAFT
 
   - slug: foundational-ml
     title: Machine learning foundations
     thumb: "/images/research/foundational-ml.svg"
-    alt: "Gradient ascent and MLP"
+    alt: "Small neural network"
+    description: "What can a model learn, and what does it miss? We study neural networks, and simpler alternatives like grids, through both theory and careful benchmarks." # DRAFT
 
   - slug: generative-priors
     title: Generative priors for inverse problems
     thumb: "/images/research/generative-priors.svg"
-    alt: "Diffusion model run on a brain"
+    alt: "Noise turning into data along several paths, one highlighted"
+    description: "Many different images can explain the same measurements. We use diffusion models to pick out the realistic ones, and study when these methods confidently give the wrong answer." # DRAFT
 
   - slug: ood
     title: Identifying and tackling distribution shift
     thumb: "/images/research/distribution-shift.svg"
-    alt: "Classifier mislabeling under distribution shift"
+    alt: "Two groups of points that cross the line between them"
+    description: "Models often meet data unlike anything they were trained on. We find where that happens, estimate when a result should not be trusted, and correct for it." # DRAFT
 
   # - slug: 
   #   title:

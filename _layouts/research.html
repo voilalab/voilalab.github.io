@@ -3,22 +3,22 @@ layout: page
 ---
 {{ content }}
 {% for theme in site.data.research.themes %}
-<section class="theme">
+{%- assign all = '/papers/' | relative_url | append: '?theme=' | append: theme.slug -%}
+<section class="theme t-{{ theme.slug }}">
+{% if theme.thumb %}<div class="art" role="img" aria-label="{{ theme.alt | default: theme.title }}" style="--art: url({{ theme.thumb | relative_url }})"></div>{% endif %}
+<div>
 <h2 id="theme-{{ theme.title | slugify }}">{{ theme.title }}</h2>
-{% if theme.thumb %}<img src="{{ theme.thumb | relative_url }}" alt="{{ theme.alt | default: theme.title }}" loading="lazy">{% endif %}
-{% if theme.description %}{{ theme.description | rich_text }}{% endif %}
-{% if theme.shown.size > 0 %}
+{{ theme.description | rich_text }}
 <ul>
 {% for paper in theme.shown %}
-<li>
-<h3><a href="{{ '/papers/' | relative_url }}#{{ paper.key }}">{{ paper.short | default: paper.title | escape }}</a></h3>
-<p>{{ paper.venue_short | escape }} {{ paper.year }}</p>
-{% if paper.summary %}<p>{{ paper.summary | escape }}</p>{% endif %}
-{% include paper-links.html paper=paper %}
-</li>
+<li><a href="{{ '/papers/' | relative_url }}#{{ paper.key }}">{{ paper.short | default: paper.title | escape }}</a></li>
 {% endfor %}
+<li><a href="{{ all }}" aria-label="All {{ theme.count }} papers on {{ theme.title }}">All {{ theme.count }} papers</a></li>
 </ul>
-<p><a href="{{ '/papers/' | relative_url }}?theme={{ theme.slug }}">All {{ theme.count }} papers on this topic</a></p>
-{% endif %}
+</div>
 </section>
 {% endfor %}
+<section>
+<h2>Papers by year</h2>
+{% include map.html %}
+</section>
