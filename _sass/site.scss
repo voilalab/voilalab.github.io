@@ -301,6 +301,7 @@ footer {
     li { display: inline-block; margin: 0 .4rem; }
   }
   .home, .members > ul { display: block; }
+  .areas, #markdown-toc ul { display: none; } // the docs contents list only the main sections
   .paper-authors, .paper-venue { font-size: .9375rem; line-height: 1.35; }
   [data-paper-themes] .paper-authors { margin: 2px 0 3px; }
 
@@ -313,7 +314,7 @@ footer {
     h2 { margin: 0; }
   }
   .theme { > .art, > div > h2 { margin-bottom: .5rem; } }
-  .course { > .art { grid-row: 1 / span 2; align-self: center; } > div > .terms { grid-column: 2; } }
+  .course { > .art { grid-row: 1 / span 2; align-self: center; aspect-ratio: 1; } > div > .terms { grid-column: 2; } }
   .home > * + * { margin-top: 2.5rem; }
   .home > .pi { display: flex; img { width: 9rem; } }
   .stop { width: .8rem; height: .8rem; border-width: 3px; }
