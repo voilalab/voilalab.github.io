@@ -9,6 +9,8 @@
     "projects:check": "node scripts/check-project-updates.mjs",
     "papers:check": "node scripts/check-papers.mjs",
     "papers:scholar": "node scripts/check-semantic-scholar.mjs",
+    "docs:pull": "node scripts/lab-docs.mjs pull",
+    "docs:check": "node scripts/lab-docs.mjs check",
     "hooks:install": "bash scripts/install-hooks.sh",
     "build": "npm run projects:import && bundle exec jekyll build"
   }

@@ -37,6 +37,18 @@ Push to `main`. GitHub Actions (`.github/workflows/deploy.yml`) builds Jekyll an
 
 There is no manual deploy step and no staging environment.
 
+### Lab docs
+
+`/docs/` (`_pages/docs.md`) is a reformatted copy of the lab's Google Doc, edited by
+hand. `scripts/lab-docs-source.md` is the doc as it was when the page was last updated.
+
+- A daily workflow (`.github/workflows/lab-docs-check.yml`) opens a `lab-docs` issue
+  showing what changed in the doc. `npm run docs:check -- --dry-run` prints it locally.
+- To update the page, make the same changes in `_pages/docs.md`, run
+  `npm run docs:pull` to save the doc's new text, and open a PR with both. The issue
+  then closes itself.
+- The doc has to stay viewable by anyone with the link.
+
 ### Project pages
 
 Some papers have a project page whose content lives in the paper's own
@@ -90,6 +102,7 @@ delete `_variants/` and the option configs.
 | A paper | `assets/ref.bib` (BibTeX) |
 | People (PI, members, alumni) or the group photo | `_data/team.yml`; photos in `images/teampic/` |
 | News blurb | `_data/news.yml` |
+| Lab docs page | `_pages/docs.md`; see [Lab docs](#lab-docs) |
 | Openings text (Home and Prospective) | `_data/openings.yml` |
 | Course list | `_data/teaching.yml` |
 | Research area card | `_data/research.yml`; thumbnail SVG in `images/research/` |
