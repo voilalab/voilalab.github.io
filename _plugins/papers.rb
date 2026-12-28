@@ -11,7 +11,7 @@ require 'latex/decode'
 #   year, month, day   integers (month and day may be nil)
 #   kind         Preprint, Conference, Journal or Dissertation
 #   venue_full   "IEEE Transactions on Information Theory, 72(5)", "arXiv:2605.30330"
-#   venue_short  "CVPR", "Preprint"; `venue` in papers.yml overrides it
+#   venue_short  "CVPR", "arXiv"; `venue` in papers.yml overrides it
 #   paper_url    DOI link, else the bib url
 #   project, code      links from papers.yml (nil if there is none)
 #   bibtex       the entry's BibTeX, without its abstract
@@ -36,6 +36,7 @@ module Papers
     [/Conference on Learning Representations/i, 'ICLR'],
     [/Machine Learning for Health/i, 'ML4H'],
     [/\AOPT \d{4}: Optimization for Machine Learning/i, 'OPT Workshop'],
+    [/Workshop on Scalable 3D Scene Generation/i, 'S3DSGR Workshop'],
     [/PLOS ONE/i, 'PLOS ONE']
   ].freeze
 
@@ -54,7 +55,7 @@ module Papers
       'day' => entry[:day] && entry[:day].to_s.to_i,
       'kind' => kind,
       'venue_full' => venue_full(entry, kind, venue),
-      'venue_short' => meta['venue'] || venue_short(kind, venue),
+      'venue_short' => meta['venue'] || entry[:archiveprefix]&.to_s || venue_short(kind, venue),
       'paper_url' => entry[:doi] ? "https://doi.org/#{entry[:doi]}" : entry[:url]&.to_s,
       'project' => meta['project'],
       'code' => link(meta['code']),

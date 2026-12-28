@@ -1,13 +1,15 @@
 {%- assign paper = include.paper -%}
 <h3 id="pub-{{ paper.key }}">{{ paper.title | escape }}</h3>
-<p>{% include paper-authors.html paper=paper %}</p>
+<p class="paper-authors{% if paper.authors.size > 4 %} many{% endif %}">{% include paper-authors.html paper=paper %}</p>
 {%- comment %} Phones show the short venue label in place of the full name. {% endcomment %}
-{%- if paper.kind == "Preprint" or paper.kind == "Dissertation" or paper.venue_short == paper.venue_full %}
-<p>{{ paper.venue_full | escape }}</p>
+{%- if paper.kind == "Dissertation" or paper.venue_short == paper.venue_full %}
+<p class="paper-venue">{{ paper.venue_full | escape }}</p>
 {%- else %}
-<p><span class="venue-full">{{ paper.venue_full | escape }}</span><span class="venue-short">{{ paper.venue_short | escape }}</span></p>
+<p class="paper-venue"><span class="venue-full">{{ paper.venue_full | escape }}</span><span class="venue-short">{{ paper.venue_short | escape }}</span></p>
 {%- endif %}
-<p>{{ paper.kind }}</p>
+<div class="paper-row">
+<p class="paper-kind {{ paper.kind | downcase }}">{{ paper.kind }}</p>
 {% include paper-links.html paper=paper %}
-<details><summary>Bib</summary><pre>{{ paper.bibtex | escape }}</pre></details>
-{% if paper.abstract %}<details><summary>Abstract</summary><p>{{ paper.abstract | escape }}</p></details>{% endif %}
+<details><summary>Bib</summary><div class="box bib"><pre>{{ paper.bibtex | escape }}</pre></div></details>
+{% if paper.abstract %}<details><summary>Abstract</summary><p class="box">{{ paper.abstract | escape }}</p></details>{% endif %}
+</div>
