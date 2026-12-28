@@ -1,0 +1,32 @@
+name: Check lab docs against the Google Doc
+
+# Daily: check whether the lab's Google Doc has changed since _pages/docs.md was
+# last updated. Keeps one open issue showing what changed, and closes it once the
+# page is updated. Nothing is published; updating the page is a deliberate PR.
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Look for changes in the Google Doc
+        run: |
+          npm install --no-audit --no-fund
+          npm run docs:check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
