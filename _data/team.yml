@@ -29,7 +29,7 @@ pi:
 members:
   - name: Kent Gauen
     photo: kent.jpeg
-    role: ORISE Postdoc Fellow
+    role: ORISE Postdoctoral Fellow
     email: gauenk@gatech.edu
     linkedin: https://www.linkedin.com/in/gauenk
     github: https://github.com/gauenk
@@ -48,7 +48,7 @@ members:
   - name: Ben Burns
     photo: ben.jpeg
     role: PhD student
-    notes: NSF GRFP
+    notes: NSF Graduate Research Fellow
     email: bburns46@gatech.edu
     linkedin: https://www.linkedin.com/in/burns-benjamin/
     github: https://github.com/bburns-ds
