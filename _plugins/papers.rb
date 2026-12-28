@@ -11,7 +11,6 @@ require 'latex/decode'
 #   year, month, day   integers (month and day may be nil)
 #   kind         Preprint, Conference, Journal or Dissertation
 #   venue_full   "IEEE Transactions on Information Theory, 72(5)", "arXiv:2605.30330"
-#   venue_short  "CVPR", "arXiv"; `venue` in papers.yml overrides it
 #   paper_url    DOI link, else the bib url
 #   project, code      links from papers.yml (nil if there is none)
 #   bibtex       the entry's BibTeX, without its abstract
@@ -28,18 +27,6 @@ module Papers
     article: 'Journal', inproceedings: 'Conference', phdthesis: 'Dissertation', misc: 'Preprint'
   }.freeze
 
-  # Short venue labels, so ref.bib (synced from Zotero) can keep the full names.
-  VENUES = [
-    [/\(([A-Z][A-Za-z0-9]+)(?: \d{4})?\)/, nil], # acronym in parentheses: "(CVPR)", "(ECCV 2026)"
-    [/Neural Information Processing Systems/i, 'NeurIPS'],
-    [/International Conference on Machine Learning/i, 'ICML'],
-    [/Conference on Learning Representations/i, 'ICLR'],
-    [/Machine Learning for Health/i, 'ML4H'],
-    [/\AOPT \d{4}: Optimization for Machine Learning/i, 'OPT Workshop'],
-    [/Workshop on Scalable 3D Scene Generation/i, 'S3DSGR Workshop'],
-    [/PLOS ONE/i, 'PLOS ONE']
-  ].freeze
-
   module_function
 
   def build(entry, meta)
@@ -55,7 +42,6 @@ module Papers
       'day' => entry[:day] && entry[:day].to_s.to_i,
       'kind' => kind,
       'venue_full' => venue_full(entry, kind, venue),
-      'venue_short' => meta['venue'] || entry[:archiveprefix]&.to_s || venue_short(kind, venue),
       'paper_url' => entry[:doi] ? "https://doi.org/#{entry[:doi]}" : entry[:url]&.to_s,
       'project' => meta['project'],
       'code' => link(meta['code']),
@@ -83,17 +69,6 @@ module Papers
     number = text(entry[:number])
     issue = volume && number ? "#{volume}(#{number})" : volume || number
     [venue, issue].compact.join(', ')
-  end
-
-  def venue_short(kind, venue)
-    return 'PhD dissertation' if kind == 'Dissertation'
-    return kind if kind == 'Preprint' || venue.nil?
-
-    VENUES.each do |pattern, label|
-      match = venue.match(pattern)
-      return label || match[1] if match
-    end
-    venue
   end
 
   def month(value)

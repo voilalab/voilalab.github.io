@@ -16,7 +16,6 @@
 #             papers are shown only while recent; see `selection` in research.yml.
 #   short:    short name shown on the card (defaults to the bib title)
 #   summary:  one sentence on what the paper shows, shown under the name
-#   venue:    override for the short venue label (normally derived from ref.bib)
 #
 # Example:
 # plenoxels:

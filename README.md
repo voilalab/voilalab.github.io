@@ -113,7 +113,7 @@ delete `_variants/` and the option configs.
 | Site styling | `_sass/site.scss` |
 | A project page | The paper's repository, `docs/`; pinned commit in `_data/projects.yml` |
 | How a paper is displayed | `_includes/paper-entry.html`, `_includes/paper-authors.html` |
-| Paper fields, order, short venue names | `_plugins/papers.rb` |
+| Paper fields and order | `_plugins/papers.rb` |
 
 ## Common gotchas
 

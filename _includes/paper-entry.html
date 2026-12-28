@@ -1,12 +1,7 @@
 {%- assign paper = include.paper -%}
 <h3 id="pub-{{ paper.key }}">{{ paper.title | escape }}</h3>
-<p class="paper-authors{% if paper.authors.size > 4 %} many{% endif %}">{% include paper-authors.html paper=paper %}</p>
-{%- comment %} Phones show the short venue label in place of the full name. {% endcomment %}
-{%- if paper.kind == "Dissertation" or paper.venue_short == paper.venue_full %}
+<p class="paper-authors">{% include paper-authors.html paper=paper %}</p>
 <p class="paper-venue">{{ paper.venue_full | escape }}</p>
-{%- else %}
-<p class="paper-venue"><span class="venue-full">{{ paper.venue_full | escape }}</span><span class="venue-short">{{ paper.venue_short | escape }}</span></p>
-{%- endif %}
 <div class="paper-row">
 <p class="paper-kind {{ paper.kind | downcase }}">{{ paper.kind }}</p>
 {% include paper-links.html paper=paper %}
