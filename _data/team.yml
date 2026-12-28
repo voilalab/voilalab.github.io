@@ -14,11 +14,13 @@ pi:
   role: Assistant Professor
   title: Sutterfield Family Early Career Professor
   affiliations: # team page
+    - Machine Learning Center
     - School of Electrical and Computer Engineering
     - Georgia Institute of Technology
-  affiliations_short: # home page
-    - ECE, Machine Learning
-    - Georgia Tech
+  affiliations_short: # home page, and the team page on phones
+    - Machine Learning Center
+    - School of ECE
+    - Georgia Institute of Technology
   email: sfk@gatech.edu
   website: https://sarafridov.github.io/
   cv: https://sarafridov.github.io/assets/pdfs/CV.pdf
