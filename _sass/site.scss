@@ -25,12 +25,6 @@ th, td { padding: .5em 1em .5em 0; text-align: left; vertical-align: top; }
 
 header ul, .links, :where(#main-content:not(.project)) > section > ul { list-style: none; margin: 0; padding: 0; }
 
-.venue-short { display: none; }
-@media (max-width: $narrow) {
-  .venue-full { display: none; }
-  .venue-short { display: inline; }
-}
-
 .skip-to-content {
   position: absolute;
   left: 0;
@@ -115,9 +109,6 @@ body > header {
 // Title, authors, venue and links sit the same distance apart
 .paper-authors, .paper-venue { color: $soft; line-height: 1.42; }
 [data-paper-themes] .paper-authors { margin-top: 1px; }
-// Split author lists evenly, between names. Balancing three or more lines can leave one
-// name alone at the top, so long lists only avoid a short last line.
-.paper-authors { text-wrap: balance; &.many { text-wrap: pretty; } .name { white-space: nowrap; } }
 
 // Kind of venue: published work in color, preprints and dissertations in gray
 .paper-kind {
