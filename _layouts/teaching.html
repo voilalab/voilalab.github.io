@@ -2,11 +2,11 @@
 layout: page
 ---
 {{ content }}
-<table>
-<thead><tr><th>Course</th><th>Terms</th></tr></thead>
-<tbody>
 {% for course in site.data.teaching %}
-<tr><td>{{ course.code }} {{ course.name }}</td><td>{{ course.semesters | join: ", " }}</td></tr>
+<section class="course">
+{% if course.drawing %}<div class="art" aria-hidden="true" style="--art: url({{ course.drawing | relative_url }})"></div>{% endif %}
+<div>
+{% include course.html course=course %}
+</div>
+</section>
 {% endfor %}
-</tbody>
-</table>

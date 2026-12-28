@@ -1,0 +1,7 @@
+{%- comment -%} One course: name, terms, and whatever else teaching.yml has for it. {%- endcomment -%}
+{%- assign course = include.course -%}
+<h2>{{ course.code }}: {{ course.name }}</h2>
+<p class="terms">{{ course.semesters | join: ", " }}</p>
+{% if course.description %}{{ course.description | rich_text }}{% endif %}
+{% if course.prerequisites %}<p><strong>Prerequisites:</strong> {{ course.prerequisites | rich_text_inline }}</p>{% endif %}
+{% if course.links %}<div class="course-links">{% include link-list.html links=course.links of=course.code %}</div>{% endif %}
