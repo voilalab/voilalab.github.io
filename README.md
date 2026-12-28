@@ -110,7 +110,8 @@ delete `_variants/` and the option configs.
 | Text of another page | `_pages/{team,research,papers,teaching,prospective}.md` |
 | How a page is arranged | `_layouts/` (one per page) and `_includes/` |
 | Navbar and footer links | `_data/navigation.yml` |
-| Site styling | `_sass/site.scss` |
+| Site styling | `_sass/site.scss`; shared colors in `_sass/variables.scss` |
+| Look of project pages | `_sass/project.scss` |
 | A project page | The paper's repository, `docs/`; pinned commit in `_data/projects.yml` |
 | How a paper is displayed | `_includes/paper-entry.html`, `_includes/paper-authors.html` |
 | Paper fields and order | `_plugins/papers.rb` |
@@ -132,7 +133,7 @@ _pages/              the text of each top-level page
 _plugins/            papers.rb builds the paper list, text.rb renders Markdown from _data/
 _projects/           generated project pages (gitignored; see PROJECT_PAGES.md)
 scripts/             project page importer, update checker, and paper checks
-_sass/site.scss      stylesheet
+_sass/               stylesheets: site.scss, and project.scss for project pages
 assets/              ref.bib, main.scss, downloadable PDFs
 images/              teampic/, research/, logopic/
 .github/workflows/   GitHub Actions (deploy, paper checks, update checks)

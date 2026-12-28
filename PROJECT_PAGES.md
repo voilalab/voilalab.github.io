@@ -13,8 +13,8 @@ images, data.
   - `<meta name="description">` and `<meta property="og:image">`, used for link previews.
   - Your local stylesheets (`<link rel="stylesheet">`) and scripts (`<script src>`).
 
-  Everything else in `<head>` is ignored: fonts (the site already loads IBM
-  Plex), favicons, other meta tags and JSON-LD.
+  Everything else in `<head>` is ignored: fonts (the site loads Hanken Grotesk
+  and JetBrains Mono), favicons, other meta tags and JSON-LD.
 - **Every other file in `docs/`** is copied as-is. Files starting with `.` or
   `_`, and `README.md`, are skipped. Extra HTML pages (e.g. `demo.html`) are
   served unchanged, without the site's header and footer.
@@ -56,9 +56,21 @@ content:
 - **The site's own styles reach your content.** The site's base styles for
   headings, paragraphs, links and tables apply unless you override them. Yours
   win over them, whatever the selectors, because they are in a later cascade
-  layer (`site`, then `project`). A third layer, `theme`, is for the site's own
-  project page styles and wins over both. Check your page in a preview.
-- **Define your own colours.** The site doesn't provide any colour variables.
+  layer (`site`, then `project`).
+- **The site sets the look of common parts.** `_sass/project.scss` is in a third
+  layer, `theme`, which wins over your CSS. It covers fonts, text sizes and
+  colours, backgrounds, borders, buttons, tabs and tables for the class names the
+  current project pages share. Layout, figures and anything with its own class
+  names stay yours. Check your page in a preview.
+- **Set an accent colour** to match your paper's figures, or leave it out for the
+  site's dark default:
+
+  ```css
+  :root { --project-accent: #6b4d8e; }
+  ```
+
+  It is used for lines, bars and the coloured part of the title, never for small
+  text. Define any other colours you need yourself.
 - **The original files are kept.** The rewritten copy is served next to the
   original as `<name>.scoped.css`, so extra pages like `demo.html` keep using
   the unmodified file.

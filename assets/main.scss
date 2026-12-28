@@ -4,5 +4,7 @@
 
 // Later layers win, whatever their selectors: the site's own styles, then a project page's
 // CSS (wrapped by scripts/import-projects.mjs), then the site's styles for project pages.
+@import "variables";
 @layer site, project, theme;
 @layer site { @import "site"; }
+@layer theme { @import "project"; }
