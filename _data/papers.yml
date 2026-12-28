@@ -4,7 +4,8 @@
 #
 # Papers page:
 #   code:     GitHub repo URL -> renders a CODE button, or `None` if no public code exists
-#   project:  Project-page URL -> renders a PROJECT button
+#   project:  Project-page URL -> renders a PROJECT button. For pages on this site, use
+#             the path (/INR-benchmark/) so the link also works in local previews
 #   equal:    N -> marks the first N authors as equal contribution (co-first) with *
 #
 # Research page:
@@ -72,7 +73,7 @@ hong2026lactos:
 
 kim20263d:
   code: https://github.com/voilalab/3D-Field-of-Junctions
-  project: https://voilalab.github.io/3D-Field-of-Junctions/
+  project: /3D-Field-of-Junctions/
   equal: 2
   themes: [3d-reconstruction]
   short: 3D Field of Junctions
@@ -135,14 +136,14 @@ fridovich-keil2026recovery:
 
 kim2025distributionshift:
   code: https://github.com/voilalab/uncertainty_quantification_LPN
-  project: https://voilalab.github.io/uncertainty_quantification_LPN/
+  project: /uncertainty_quantification_LPN/
   themes: [generative-priors, ood]
   short: Distribution-Shift Uncertainty
   summary: Estimates when a generative prior's reconstruction is unreliable because the measured object is out of distribution.
 
 kim2025grids:
   code: https://github.com/voilalab/INR-benchmark
-  project: https://voilalab.github.io/INR-benchmark/
+  project: /INR-benchmark/
   themes: [3d-reconstruction, foundational-ml]
   short: Grids vs. INRs
   summary: A benchmark showing simple grids often beat implicit neural representations at compressing dense signals.

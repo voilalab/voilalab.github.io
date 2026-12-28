@@ -28,6 +28,7 @@ import YAML from "yaml";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_ROOT = path.join(ROOT, "_projects"); // the `projects` collection
 const WRAPPER = ".voila-project";
+const SITE_URL = YAML.parse(fs.readFileSync(path.join(ROOT, "_config.yml"), "utf8")).url;
 const MARKER = ".project-import"; // marks an output dir as generated
 // IDs the site's own layout uses; project copies are dropped to keep IDs unique.
 const SITE_IDS = ["main-content", "footer"];
@@ -222,6 +223,12 @@ function importProject(project, sourceDir) {
       $(el).removeAttr("id");
     });
   }
+
+  // Full links to this site become paths, so they also work in local previews.
+  $("body a[href]").each((_, el) => {
+    const href = $(el).attr("href");
+    if (href === SITE_URL || href.startsWith(`${SITE_URL}/`)) $(el).attr("href", href.slice(SITE_URL.length) || "/");
+  });
 
   // The site's layout already has a <main>, and a page should only have one.
   $("body main").each((_, el) => {
