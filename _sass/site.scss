@@ -1,11 +1,14 @@
 // The lab site. Each research area has a color that follows its papers around the site.
-// Sizes: 32 / 26 (research areas) / 21 / 17 / 15.
+// Sizes: 32 / 26 (research areas) / 21 / 17 / 15 px, written in rem so phones can scale them.
 
 $ink: #1c1c22;
 $soft: #5f5f6b;
-$narrow: 880px; // from here down, the phone layout: the navbar no longer fits beside the logo
+$narrow: 880px; // from here down, the stacked layout: the navbar no longer fits beside the logo
+$phone: 600px; // from here down, a phone held upright: the stacked layout, scaled down
 
 *, *::before, *::after { box-sizing: border-box; }
+// Keep iPhones from enlarging text when held sideways
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 
 body { margin: 0; -webkit-font-smoothing: antialiased; }
@@ -52,7 +55,7 @@ body {
   max-width: 73rem;
   margin-inline: auto;
   padding: 0 1.5rem;
-  font: 17px/1.55 "Hanken Grotesk", sans-serif;
+  font: 1.0625rem/1.55 "Hanken Grotesk", sans-serif;
   color: $ink;
   background: #fff;
 }
@@ -62,9 +65,9 @@ body { text-decoration-skip-ink: none; }
 
 a { color: inherit; text-decoration: underline; text-decoration-color: #a9a9b3; text-underline-offset: .2em; &:hover { text-decoration-color: currentColor; } }
 
-h1 { font-size: 32px; font-weight: 600; margin-bottom: 1rem; }
-h2 { font-size: 21px; font-weight: 600; margin-bottom: 1rem; }
-h3 { font-size: 17px; font-weight: 600; }
+h1 { font-size: 2rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.3125rem; font-weight: 600; margin-bottom: 1rem; }
+h3 { font-size: 1.0625rem; font-weight: 600; }
 
 body > header {
   display: flex;
@@ -77,7 +80,7 @@ body > header {
   border-bottom: 1px solid #d5d5db;
 
   img { width: 12rem; }
-  ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-size: 19px; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-size: 1.1875rem; }
   a { text-decoration: none; }
   [aria-current] { font-weight: 600; }
 }
@@ -95,14 +98,14 @@ body > header {
   list-style: none;
   margin: 1.5rem 0;
   padding: 0;
-  font-size: 15px;
+  font-size: .9375rem;
 
   a { text-decoration: none; &:hover { text-decoration: underline; } }
 }
 
 .pi { display: flex; gap: 1.5rem; img { width: 9rem; align-self: start; } h2, p { margin-bottom: .25rem; } }
 
-.news li { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); margin-bottom: .6rem; time { font-size: 15px; line-height: 26px; color: $soft; font-variant-numeric: tabular-nums; } p { margin: 0; } }
+.news li { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); margin-bottom: .6rem; time { font-size: .9375rem; line-height: 1.625rem; color: $soft; font-variant-numeric: tabular-nums; } p { margin: 0; } }
 
 [data-paper-themes] {
   margin-bottom: 1.5rem;
@@ -124,7 +127,7 @@ body > header {
   &.conference { color: #3f2dca; }
   &.journal { color: #d62718; }
 }
-.links { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .9375rem; }
 
 // Links, Bib and Abstract share one row; whatever is opened appears underneath it
 .paper-row {
@@ -132,7 +135,7 @@ body > header {
   flex-wrap: wrap;
   gap: 0 1rem;
   margin-top: 1.5px;
-  font-size: 15px;
+  font-size: .9375rem;
 
   .links, details { display: contents; }
   summary { list-style: none; text-decoration: underline; text-decoration-color: #a9a9b3; text-underline-offset: .2em; &::-webkit-details-marker { display: none; } }
@@ -173,7 +176,7 @@ $stop: 1.15rem;
 
   &::before { content: ""; position: absolute; inset: calc(50% - 3px) 0 auto; height: 6px; border-radius: 3px; background: var(--c); }
 }
-.years { font-size: 15px; color: $soft; font-variant-numeric: tabular-nums; }
+.years { font-size: .9375rem; color: $soft; font-variant-numeric: tabular-nums; }
 .stop {
   position: relative;
   flex: none;
@@ -199,7 +202,7 @@ $stop: 1.15rem;
     width: max-content;
     max-width: calc(100vw - 1rem);
     padding: 0 .4rem;
-    font-size: 15px;
+    font-size: .9375rem;
     color: $ink;
     background: #fff;
   }
@@ -225,10 +228,10 @@ $stop: 1.15rem;
   gap: 3rem;
   align-items: center;
 
-  h2 { font-size: 26px; margin-bottom: .4rem; }
+  h2 { font-size: 1.625rem; margin-bottom: .4rem; }
   .art { aspect-ratio: 8 / 5; background: var(--c); mask: var(--art) center / contain no-repeat; }
   p { margin-bottom: .5rem; }
-  ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; font-size: .9375rem; }
 }
 
 // Home: the text and news on the left, who runs the lab on the right
@@ -254,7 +257,7 @@ $stop: 1.15rem;
   h2 { margin-bottom: 0; }
   .terms { color: $soft; }
   p { margin-bottom: .5rem; }
-  ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; font-size: .9375rem; }
 }
 
 // Prospective: one full-width column
@@ -271,9 +274,9 @@ $stop: 1.15rem;
   h3 { margin: 1.75rem 0 .5rem; }
   h2 + h3 { margin-top: 0; }
   li > ul { margin-top: .6rem; }
-  #markdown-toc { columns: 18rem; > li { break-inside: avoid; } ul { margin-top: .2rem; font-size: 15px; } ul li { margin-bottom: .2rem; } }
+  #markdown-toc { columns: 18rem; > li { break-inside: avoid; } ul { margin-top: .2rem; font-size: .9375rem; } ul li { margin-bottom: .2rem; } }
   table { max-width: 46rem; margin-bottom: .75em; }
-  .source { font-size: 15px; color: $soft; }
+  .source { font-size: .9375rem; color: $soft; }
 }
 
 footer {
@@ -281,20 +284,20 @@ footer {
   padding-top: 1.5rem;
   border-top: 1px solid #d5d5db;
   padding-bottom: 2.5rem;
-  font-size: 15px;
+  font-size: .9375rem;
   color: $soft;
   display: flex;
   flex-wrap: wrap;
   gap: 0 3rem;
 
-  h2 { font-size: 15px; margin-bottom: .25rem; }
+  h2 { font-size: .9375rem; margin-bottom: .25rem; }
   ul { list-style: none; margin: 0 0 1rem; padding: 0; }
   > p { width: 100%; }
 }
 
 @media (max-width: $narrow) {
   body { padding: 0 1.25rem; }
-  h1 { font-size: 25px; margin-bottom: .75rem; }
+  h1 { font-size: 1.5625rem; margin-bottom: .75rem; }
   // Logo on its own line, with the links split evenly over two lines below it
   body > header {
     display: block;
@@ -303,11 +306,11 @@ footer {
     text-align: center;
 
     img { width: 10rem; margin: 0 auto .75rem; }
-    ul { display: block; font-size: 17px; text-wrap: balance; }
+    ul { display: block; font-size: 1.0625rem; text-wrap: balance; }
     li { display: inline-block; margin: 0 .4rem; }
   }
   .home, .members > ul { display: block; }
-  .paper-authors, .paper-venue { font-size: 15px; line-height: 1.35; }
+  .paper-authors, .paper-venue { font-size: .9375rem; line-height: 1.35; }
   [data-paper-themes] .paper-authors { margin: 2px 0 3px; }
 
   // A small drawing before the heading, with everything else full width below
@@ -316,7 +319,7 @@ footer {
     gap: 0 .75rem;
 
     > div:last-child { display: contents; > * { grid-column: 1 / -1; } > h2 { grid-column: 2; align-self: center; } }
-    h2 { font-size: 21px; margin: 0; }
+    h2 { font-size: 1.3125rem; margin: 0; }
   }
   .theme { > .art, > div > h2 { margin-bottom: .5rem; } }
   .course { > .art { grid-row: 1 / span 2; align-self: center; } > div > .terms { grid-column: 2; } }
@@ -325,4 +328,18 @@ footer {
   .stop { width: .8rem; height: .8rem; border-width: 3px; }
   .years > span { font-size: 0; &:first-child, &:last-child { font-size: 13px; } }
   .map { display: block; > div { margin: .2rem 0 .8rem; } }
+}
+
+@media (max-width: $phone) {
+  // Text and spacing are in rem, so this scales the whole page: 17px text becomes 15px.
+  // Project pages have their own styles.
+  html:not(:has(.project)) { font-size: 87.5%; }
+  .news li { grid-template-columns: 5.75rem minmax(0, 1fr); }
+
+  // Bigger areas to tap, which meet but do not overlap where links wrap
+  .links, .paper-row, .theme ul, .course ul { row-gap: .3rem; }
+  footer li { margin-bottom: .3rem; }
+  .links a, .paper-row summary, .theme li a, .course li a, footer li a { display: inline-block; padding-block: .15rem; margin-block: -.15rem; }
+  body > header li a { display: inline-block; padding: .15rem .4rem; margin: 0 -.4rem; }
+  .stop::before { content: ""; position: absolute; inset: -.8rem -3px; }
 }
