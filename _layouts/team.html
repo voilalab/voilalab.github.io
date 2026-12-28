@@ -14,7 +14,8 @@ layout: page
 <img src="{{ '/images/teampic/' | append: pi.photo | relative_url }}" alt="Photo of {{ pi.name }}">
 <div>
 <h2>{{ pi.name }}</h2>
-<p>{{ pi.title }}<br>{{ pi.affiliations | join: "<br>" }}</p>
+<p><span class="affils">{{ pi.title }}<br>{{ pi.affiliations | join: "<br>" }}</span>
+<span class="affils-short">{{ pi.role }}<br>{{ pi.affiliations_short | join: "<br>" }}</span></p>
 {% include person-links.html person=pi %}
 </div>
 </section>

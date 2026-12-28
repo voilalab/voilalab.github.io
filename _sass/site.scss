@@ -97,7 +97,8 @@ body > header {
   a { text-decoration: none; &:hover { text-decoration: underline; } }
 }
 
-.pi { display: flex; gap: 1.5rem; img { width: 9rem; align-self: start; } h2, p { margin-bottom: .25rem; } }
+.pi { display: flex; gap: 1.5rem; img { width: 10.5rem; align-self: start; } h2, p { margin-bottom: .25rem; } }
+.affils-short { display: none; } // replaces the full title and affiliations on phones
 
 .news li { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); margin-bottom: .6rem; time { font-size: .9375rem; line-height: 1.625rem; color: $soft; font-variant-numeric: tabular-nums; } p { margin: 0; } }
 
@@ -327,6 +328,9 @@ footer {
   // Project pages have their own styles.
   html:not(:has(.project)) { font-size: 87.5%; }
   .news li { grid-template-columns: 5.75rem minmax(0, 1fr); }
+  .pi img { width: 7rem; } // same as the members
+  .affils { display: none; }
+  .affils-short { display: inline; }
 
   // Bigger areas to tap, which meet but do not overlap where links wrap
   .links, .paper-row, .theme ul, .course ul { row-gap: .3rem; }
