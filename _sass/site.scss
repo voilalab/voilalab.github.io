@@ -264,6 +264,18 @@ $stop: 1.15rem;
   li { margin-bottom: .6rem; }
 }
 
+// Docs: a copy of the lab's Google Doc, which has some long bare URLs
+.docs {
+  overflow-wrap: anywhere;
+
+  h3 { margin: 1.75rem 0 .5rem; }
+  h2 + h3 { margin-top: 0; }
+  li > ul { margin-top: .6rem; }
+  #markdown-toc { columns: 18rem; > li { break-inside: avoid; } ul { margin-top: .2rem; font-size: 15px; } ul li { margin-bottom: .2rem; } }
+  table { max-width: 46rem; margin-bottom: .75em; }
+  .source { font-size: 15px; color: $soft; }
+}
+
 footer {
   margin-top: 4rem;
   padding-top: 1.5rem;
