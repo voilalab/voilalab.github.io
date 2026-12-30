@@ -18,11 +18,10 @@ layout: page
 </section>
 
 <section class="openings">
-<h2>{{ openings.home.heading }}</h2>
+<h2>{{ openings.heading }}</h2>
 <div>
-{{ openings.home.before | rich_text }}
 {{ openings.text | rich_text }}
-{{ openings.home.after | rich_text }}
+{{ openings.home-only | rich_text }}
 </div>
 </section>
 
