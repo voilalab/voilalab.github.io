@@ -14,6 +14,11 @@ Pick the issue template that matches what you want to change — each opens a pr
 4. [A paper of ours was posted on arXiv](https://github.com/voilalab/voilalab.github.io/issues/new?template=4_paper-arxiv.yml)
 5. [Other news - a talk, award, fellowship, etc.](https://github.com/voilalab/voilalab.github.io/issues/new?template=5_news.yml)
 
+## Lab information
+
+- For editing opening-related information (hiring plans, funded positions, and what strong applicants usually have), edit: [`_data/openings.yml`](_data/openings.yml). This appears on the Home page, and the hiring and funding text also appears on the Prospective page.
+- For editing prospective student advice (how to apply, qualifications, advising, and advice for PhD students), edit: [`_pages/prospective.md`](_pages/prospective.md). This appears only on the Prospective page.
+
 ## Quick start
 
 Prerequisites:
