@@ -11,6 +11,6 @@ text: |
 
 # Shown on the Home page only, below the text above.
 home-only: |
-  **What strong applicants usually have:** a solid foundation in linear algebra, optimization, signal processing, probability & statistics, and algorithms & data structures. Most projects use Python (including GPU and autodiff libraries like PyTorch, JAX, and CuPy), but familiarity with lower-level languages like CUDA or C++ is a bonus.
+  **What strong applicants usually have:** excellent technical communication skills and a solid foundation in linear algebra, optimization, signal processing, probability & statistics, and algorithms & data structures. Most projects use Python (including GPU and autodiff libraries like PyTorch, JAX, and CuPy), but familiarity with lower-level languages like CUDA or C++ is a bonus.
 
   Please read the [Prospective](/prospective/) page for detailed instructions before contacting me.
